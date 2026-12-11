@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="uz" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O'quv Markazi Boshqaruv Tizimi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root { --primary-color: #16A34A; --primary-dark: #14532D; --black: #111827; --gray: #6B7280; --light-gray: #F3F4F6; --white: #FFFFFF; }
+    .dark { --bg-primary: #111827; --bg-secondary: #1F2937; --text-primary: #FFFFFF; --text-secondary: #9CA3AF; }
+    .light { --bg-primary: #F3F4F6; --bg-secondary: #FFFFFF; --text-primary: #111827; --text-secondary: #6B7280; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: var(--bg-primary); color: var(--text-primary); transition: background-color 0.3s, color 0.3s; }
+    .toast { position: fixed; top: 20px; right: 20px; z-index: 1000; display: flex; flex-direction: column; gap: 10px; }
+    .toast-item { background: white; border-radius: 8px; padding: 16px 20px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); display: flex; flex-direction: column; min-width: 300px; animation: slideIn 0.3s ease-out; }
+    .toast-success { border-left: 4px solid #16A34A; }
+    .toast-error { border-left: 4px solid #EF4444; }
+    .toast-title { font-weight: 600; margin-bottom: 4px; }
+    .toast-message { font-size: 14px; color: #6B7280; }
+    @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    .drawer-side { background-color: var(--bg-secondary); }
+    .drawer-side .menu { padding: 16px; }
+    .drawer-side .menu li { margin-bottom: 4px; }
+    .drawer-side .menu li a { border-radius: 8px; padding: 10px 16px; transition: all 0.2s; }
+    .drawer-side .menu li a:hover { background-color: var(--primary-color); color: white; }
+    .drawer-side .menu li.active a { background-color: var(--primary-color); color: white; }
+    .card { background: var(--bg-secondary); border-radius: 12px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); transition: all 0.2s; }
+    .card:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); }
+    .card-header { padding: 16px 20px; border-bottom: 1px solid var(--light-gray); }
+    .card-body { padding: 20px; }
+    .card-footer { padding: 16px 20px; border-top: 1px solid var(--light-gray); display: flex; justify-content: flex-end; gap: 8px; }
+    .card-title { font-size: 18px; font-weight: 600; }
+    .btn { padding: 10px 20px; border-radius: 8px; font-weight: 500; transition: all 0.2s; cursor: pointer; border: none; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-primary { background-color: var(--primary-color); color: white; }
+    .btn-primary:hover { background-color: var(--primary-dark); }
+    .btn-secondary { background-color: var(--gray); color: white; }
+    .btn-outline { background: transparent; border: 1px solid var(--primary-color); color: var(--primary-color); }
+    .btn-outline:hover { background-color: var(--primary-color); color: white; }
+    .btn-danger { background-color: #EF4444; color: white; }
+    .btn-danger:hover { background-color: #DC2626; }
+    .btn-ghost { background: transparent; color: var(--text-primary); }
+    .btn-ghost:hover { background-color: var(--light-gray); }
+    .btn-sm { padding: 6px 12px; font-size: 14px; }
+    .btn-xs { padding: 4px 8px; font-size: 12px; }
+    .form-control { margin-bottom: 16px; }
+    .label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 14px; }
+    .label-text { color: var(--text-primary); }
+    .input { width: 100%; padding: 10px 16px; border: 1px solid #D1D5DB; border-radius: 8px; font-size: 14px; transition: border-color 0.2s; }
+    .input:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1); }
+    .select { width: 100%; padding: 10px 16px; border: 1px solid #D1D5DB; border-radius: 8px; font-size: 14px; background: white; cursor: pointer; }
+    .textarea { width: 100%; padding: 10px 16px; border: 1px solid #D1D5DB; border-radius: 8px; font-size: 14px; min-height: 80px; resize: vertical; }
+    .table { width: 100%; border-collapse: collapse; }
+    .table th { text-align: left; padding: 12px; font-weight: 600; font-size: 14px; color: var(--text-secondary); border-bottom: 2px solid var(--light-gray); }
+    .table td { padding: 12px; border-bottom: 1px solid var(--light-gray); font-size: 14px; }
+    .table tr:hover { background-color: var(--light-gray); }
+    .badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 500; }
+    .badge-success { background-color: #DCFCE7; color: #166534; }
+    .badge-error { background-color: #FEE2E2; color: #991B1B; }
+    .badge-warning { background-color: #FEF3C7; color: #92400E; }
+    #modalContainer { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+    #modalContainer:empty { display: none; }
+    .flex { display: flex; }
+    .flex-1 { flex: 1; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .gap-4 { gap: 16px; }
+    .space-y-2 > * + * { margin-top: 8px; }
+    .space-y-3 > * + * { margin-top: 12px; }
+    .space-y-4 > * + * { margin-top: 16px; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    @media (min-width: 768px) { .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .max-h-40 { max-height: 160px; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .text-right { text-align: right; }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 14px; }
+    .text-lg { font-size: 18px; }
+    .text-xl { font-size: 20px; }
+    .text-2xl { font-size: 24px; }
+    .text-3xl { font-size: 30px; }
+    .font-bold { font-weight: 700; }
+    .font-medium { font-weight: 500; }
+    .font-mono { font-family: monospace; }
+    .p-2 { padding: 8px; }
+    .p-3 { padding: 12px; }
+    .p-4 { padding: 16px; }
+    .p-6 { padding: 24px; }
+    .p-8 { padding: 32px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+    .mb-6 { margin-bottom: 24px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mt-6 { margin-top: 24px; }
+    .mr-2 { margin-right: 8px; }
+    .ml-1 { margin-left: 4px; }
+    .ml-2 { margin-left: 8px; }
+    .ml-3 { margin-left: 12px; }
+    .pt-3 { padding-top: 12px; }
+    .border { border: 1px solid #D1D5DB; }
+    .border-t { border-top: 1px solid #D1D5DB; }
+    .rounded { border-radius: 8px; }
+    .rounded-xl { border-radius: 12px; }
+    .shadow-sm { box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .z-50 { z-index: 50; }
+    .bg-black\/50 { background-color: rgba(0, 0, 0, 0.5); }
+    .bg-base-100 { background-color: var(--bg-secondary); }
+    .bg-base-200 { background-color: var(--bg-primary); }
+    .text-green-600 { color: #16A34A; }
+    .text-red-600 { color: #DC2626; }
+    .text-blue-600 { color: #2563EB; }
+    .text-yellow-600 { color: #D97706; }
+    .text-purple-600 { color: #7C3AED; }
+    .text-gray-400 { color: #9CA3AF; }
+    .text-gray-500 { color: #6B7280; }
+    .text-gray-600 { color: #4B5563; }
+    .bg-green-100 { background-color: #DCFCE7; }
+    .bg-red-100 { background-color: #FEE2E2; }
+    .bg-blue-100 { background-color: #DBEAFE; }
+    .bg-yellow-100 { background-color: #FEF3C7; }
+    .bg-purple-100 { background-color: #F3E8FF; }
+    .bg-orange-100 { background-color: #FFEDD5; }
+    .bg-gray-50 { background-color: #F9FAFB; }
+    .bg-gray-100 { background-color: #F3F4F6; }
+    .flex-shrink-0 { flex-shrink: 0; }
+    .min-w-0 { min-width: 0; }
+    .hidden { display: none; }
+    .line-clamp-1 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+    .checkbox { width: 20px; height: 20px; border: 2px solid #D1D5DB; border-radius: 4px; cursor: pointer; }
+    .checkbox-success { accent-color: #16A34A; }
+    .checkbox-danger { accent-color: #EF4444; }
+    .checkbox-warning { accent-color: #F59E0B; }
+    .checkbox-info { accent-color: #3B82F6; }
+    .input-icon { position: relative; }
+    .input-icon input { padding-left: 40px; }
+    .input-icon i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #6B7280; }
+    .navbar { padding: 12px 20px; }
+    @media (max-width: 640px) { .grid-cols-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); } .grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .table { font-size: 12px; } .btn { padding: 8px 12px; font-size: 12px; } .card { margin: 8px; } }
+    .spinner { width: 40px; height: 40px; border: 4px solid #F3F4F6; border-top-color: var(--primary-color); border-radius: 50%; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .empty-state { text-align: center; padding: 40px 20px; color: var(--text-secondary); }
+    .empty-state i { font-size: 48px; margin-bottom: 16px; opacity: 0.5; }
+    .progress { height: 8px; background-color: var(--light-gray); border-radius: 4px; overflow: hidden; }
+    .progress-bar { height: 100%; background-color: var(--primary-color); transition: width 0.3s; }
+    .dropdown-content { background: var(--bg-secondary); border-radius: 8px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); padding: 8px; }
+    .dropdown-content li { padding: 8px 12px; cursor: picker; border-radius: 4px; }
+    .dropdown-content li:hover { background-color: var(--light-gray); }
+    .switch { position: relative; display: inline-block; width: 48px; height: 24px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #D1D5DB; border-radius: 24px; transition: 0.4s; }
+    .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; border-radius: 50%; transition: 0.4s; }
+    input:checked + .slider { background-color: var(--primary-color); }
+    input:checked + .slider:before { transform: translateX(24px); }
+    .chart-container { position: relative; height: 200px; width: 100%; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--light-gray); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb { background: var(--gray); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-primary); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 0.3s ease-out; }
+    *:focus { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+    @media print { .navbar, .drawer-side, .modal { display: none !important; } }
+  </style>
+</head>
+<body class="bg-base-200">
+
+  <!-- Login Page -->
+  <div id="loginPage" class="flex items-center justify-center min-h-screen bg-gradient-to-br from-green-900 to-gray-900">
+    <div class="card w-96 bg-base-100 shadow-xl">
+      <div class="card-body">
+        <div class="flex flex-col items-center mb-4">
+          <div class="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mb-2">
+            <i class="fas fa-graduation-cap text-3xl text-white"></i>
+          </div>
+          <h2 class="card-title text-2xl">O'quv Markazi</h2>
+          <p class="text-sm text-gray-500">Boshqaruv Tizimi</p>
+        </div>
+        <div id="loginError" class="alert alert-error hidden mb-2">
+          <span>Username yoki parol noto'g'ri!</span>
+        </div>
+        <div class="form-control">
+          <label class="label"><span class="label-text">Username yoki telefon</span></label>
+          <input type="text" id="loginUsername" placeholder="Username" class="input input-bordered w-full" />
+        </div>
+        <div class="form-control mt-2">
+          <label class="label"><span class="label-text">Parol</span></label>
+          <div class="relative">
+            <input type="password" id="loginPassword" placeholder="Parol" class="input input-bordered w-full" />
+            <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-3">
+              <i id="eyeIcon" class="fas fa-eye"></i>
+            </button>
+          </div>
+        </div>
+        <div class="form-control mt-2">
+          <label class="cursor-pointer label">
+            <span class="label-text">Eslab qolish</span>
+            <input type="checkbox" id="rememberMe" class="checkbox checkbox-success" />
+          </label>
+        </div>
+        <div class="form-control mt-4">
+          <button onclick="handleLogin()" class="btn btn-success w-full">Kirish</button>
+        </div>
+        <div class="mt-4 text-center text-sm">
+          <p>Demo loginlar:</p>
+          <p>Admin: admin / admin123</p>
+          <p>O'qituvchi: teacher1 / teacher123</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Application -->
+  <div id="appPage" class="hidden">
+    <div class="drawer lg:drawer-open">
+      <input id="drawer-toggle" type="checkbox" class="drawer-toggle" />
+      <div class="drawer-content flex flex-col">
+        <div class="navbar bg-base-100 shadow-lg sticky top-0 z-50">
+          <div class="flex-none lg:hidden">
+            <label for="drawer-toggle" class="btn btn-square btn-ghost"><i class="fas fa-bars"></i></label>
+          </div>
+          <div class="flex-1">
+            <div class="form-control">
+              <input type="text" id="globalSearch" placeholder="Qidirish..." class="input input-bordered input-sm w-24 md:w-64" oninput="performGlobalSearch(this.value)" />
+            </div>
+          </div>
+          <div class="flex-none gap-2">
+            <button class="btn btn-ghost btn-circle" onclick="toggleDarkMode()"><i id="themeIcon" class="fas fa-moon"></i></button>
+            <div class="dropdown dropdown-end">
+              <label tabindex="0" class="btn btn-ghost btn-circle"><div class="indicator"><i class="fas fa-bell"></i><span id="notifBadge" class="badge badge-sm badge-success indicator-item hidden">0</span></div></label>
+              <ul tabindex="0" class="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-80"><li><a onclick="showPage('notifications')">Barcha bildirishnomalar</a></li><li id="notifList"></li></ul>
+            </div>
+            <div class="dropdown dropdown-end">
+              <label tabindex="0" class="btn btn-ghost btn-circle avatar"><div class="w-10 rounded-full bg-green-600 flex items-center justify-center"><i class="fas fa-user text-white"></i></div></label>
+              <ul tabindex="0" class="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-52"><li><a onclick="showPage('profile')">Profil</a></li><li><a onclick="showPage('settings')">Sozlamalar</a></li><li><a onclick="handleLogout()">Chiqish</a></li></ul>
+            </div>
+          </div>
+        </div>
+
+        <main class="p-4 lg:p-6">
+          <div id="contentArea"></div>
+        </main>
+      </div>
+
+      <div class="drawer-side z-40">
+        <label for="drawer-toggle" class="drawer-overlay"></label>
+        <ul class="menu p-4 w-64 min-h-full bg-base-100 text-base-content" id="sidebarMenu"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Container -->
+  <div id="modalContainer"></div>
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast toast-top toast-end z-50"></div>
+
+  <!-- All JavaScript Code Inline -->
+  <script>
+    // ============================================
+    // DATA AND DEMO DATA
+    // ============================================
+    const DEMO_CREDENTIALS = { admin: { username: 'admin', password: 'admin123', role: 'admin' }, teacher: { username: 'teacher1', password: 'teacher123', role: 'teacher' } };
+
+    const demoStudents = [
+      { id: 1, ism: 'Ali', familya: 'Valiyev', telefon: '+998901234567', ota_telefon: '+998999888777', tugilgan_sana: '2005-03-15', jinsi: 'Erkak', kurs: 1, guruh: '1-B', oqituvchi: 'Husan Qodirov', kirish_sana: '2024-09-01', holati: 'faol', tolov_holati: 'tolangan' },
+      { id: 2, ism: 'Soliq', familya: 'Razzokova', telefon: '+998912345678', ota_telefon: '+998911222333', tugilgan_sana: '2006-07-22', jinsi: 'Ayol', kurs: 1, guruh: '1-B', oqituvchi: 'Husan Qodirov', kirish_sana: '2024-09-01', holati: 'faol', tolov_holati: 'qisman_tolangan' },
+      { id: 3, ism: 'Botir', familya: 'Tursunov', telefon: '+998923456789', ota_telefon: '+998922333444', tugilgan_sana: '2005-11-10', jinsi: 'Erkak', kurs: 2, guruh: '2-V', oqituvchi: 'Doston Akramov', kirish_sana: '2024-09-01', holati: 'nofaol', tolov_holati: 'qarzdor' },
+      { id: 4, ism: 'Dilfuza', familya: 'Jabborova', telefon: '+998934567890', ota_telefon: '+998933444555', tugilgan_sana: '2006-01-30', jinsi: 'Ayol', kurs: 2, guruh: '2-V', oqituvchi: 'Doston Akramov', kirish_sana: '2024-09-01', holati: 'faol', tolov_holati: 'tolangan' },
+      { id: 5, ism: 'Jamshid', familya: 'Xolmurodov', telefon: '+998945678901', ota_telefon: '+998944555666', tugilgan_sana: '2005-05-20', jinsi: 'Erkak', kurs: 3, guruh: '3-G', oqituvchi: 'Shohjahon Boburjonov', kirish_sana: '2024-09-01', holati: 'faol', tolov_holati: 'tolangan' },
+      { id: 6, ism: 'Muhammad', familya: 'Nazarov', telefon: '+998956789012', ota_telefon: '+998955666777', tugilgan_sana: '2006-09-18', jinsi: 'Erkak', kurs: 3, guruh: '3-G', oqituvchi: 'Shohjahon Boburjonov', kirish_sana: '2024-09-01', holati: 'nofaol', tolov_holati: 'qisman_tolangan' },
+      { id: 7, ism: 'Malika', familya: 'Axmedova', telefon: '+998967890123', ota_telefon: '+998966777888', tugilgan_sana: '2005-12-05', jinsi: 'Ayol', kurs: 4, guruh: '4-D', oqituvchi: 'Mirjalol Rasulov', kirish_sana: '2024-09-01', holati: 'faol', tolov_holati: 'tolangan' },
+      { id: 8, ism: 'Anvar', familya: 'Nurmurodov', telefon: '+998978901234', ota_telefon: '+998977888999', tugilgan_sana: '2006-04-12', jinsi: 'Erkak', kurs: 4, guruh: '4-D', oqituvchi: 'Mirjalol Rasulov', kirish_sana: '2024-09-01', holati: 'faol', tolov_holati: 'tolangan' },
+      { id: 9, ism: 'Gulnara', familya: 'Tursunova', telefon: '+998989012345', ota_telefon: '+998988999000', tugilgan_sana: '2005-08-25', jinsi: 'Ayol', kurs: 5, guruh: '5-E', oqituvchi: 'Javohir Irismetov', kirish_sana: '2024-09-01', holati: 'faol', tolov_holati: 'tolangan' },
+      { id: 10, ism: 'Shohruh', familya: 'Rahmonov', telefon: '+998999012345', ota_telefon: '+998999888777', tugilgan_sana: '2006-02-14', jinsi: 'Erkak', kurs: 5, guruh: '5-E', oqituvchi: 'Javohir Irismetov', kirish_sana: '2024-09-01', holati: 'nofaol', tolov_holati: 'qarzdor' }
+    ];
+
+    const demoTeachers = [
+      { id: 1, ism: 'Husan', familya: 'Qodirov', telefon: '+998901112223', login: 'teacher1', parol: 'teacher123', mutaxassisligi: 'Matematika', guruhlar: ['1-B', '3-G'], ish_boshlagan_sana: '2020-09-01', holati: 'faol', oylik_maoshi: 5000000 },
+      { id: 2, ism: 'Doston', familya: 'Akramov', telefon: '+998912223334', login: 'teacher2', parol: 'teacher123', mutaxassisligi: 'Fizika', guruhlar: ['2-V'], ish_boshlagan_sana: '2021-09-01', holati: 'faol', oylik_maoshi: 4500000 },
+      { id: 3, ism: 'Shohjahon', familya: 'Boburjonov', telefon: '+998923334445', login: 'teacher3', parol: 'teacher123', mutaxassisligi: 'Kimya', guruhlar: ['3-G', '4-D'], ish_boshlagan_sana: '2020-09-01', holati: 'faol', oylik_maoshi: 5200000 },
+      { id: 4, ism: 'Mirjalol', familya: 'Rasulov', telefon: '+998934445556', login: 'teacher4', parol: 'teacher123', mutaxassisligi: 'Tarix', guruhlar: ['4-D'], ish_boshlagan_sana: '2021-09-01', holati: 'faol', oylik_maoshi: 4800000 },
+      { id: 5, ism: 'Javohir', familya: 'Irismetov', telefon: '+998945556667', login: 'teacher5', parol: 'teacher123', mutaxassisligi: 'Biologiya', guruhlar: ['5-E'], ish_boshlagan_sana: '2020-09-01', holati: 'nofaol', oylik_maoshi: 4300000 }
+    ];
+
+    const demoGroups = [
+      { id: 1, nomi: '1-B', kurs: 1, oqituvchi: 'Husan Qodirov', boshlanish_sana: '2024-09-01', tugash_sana: '2025-06-30', dars_kunlari: ['Dushanba', 'Seshanba', 'Chorshanba'], dars_boshlanish: '09:00', dars_tugash: '11:00', xona: 'A101', holati: 'aktiv', oquvchilar_soni: 25 },
+      { id: 2, nomi: '1-V', kurs: 1, oqituvchi: 'Husan Qodirov', boshlanish_sana: '2024-09-01', tugash_sana: '2025-06-30', dars_kunlari: ['Juma', 'Shanba'], dars_boshlanish: '10:00', dars_tugash: '12:00', xona: 'A102', holati: 'aktiv', oquvchilar_soni: 20 },
+      { id: 3, nomi: '2-V', kurs: 2, oqituvchi: 'Doston Akramov', boshlanish_sana: '2024-09-01', tugash_sana: '2025-06-30', dars_kunlari: ['Dushanba', 'Seshanba', 'Payshanba'], dars_boshlanish: '11:00', dars_tugash: '13:00', xona: 'B201', holati: 'aktiv', oquvchilar_soni: 18 },
+      { id: 4, nomi: '3-G', kurs: 3, oqituvchi: 'Shohjahon Boburjonov', boshlanish_sana: '2024-09-01', tugash_sana: '2025-06-30', dars_kunlari: ['Seshanba', 'Chorshanba', 'Juma'], dars_boshlanish: '08:00', dars_tugash: '10:00', xona: 'C301', holati: 'aktiv', oquvchilar_soni: 22 },
+      { id: 5, nomi: '4-D', kurs: 4, oqituvchi: 'Mirjalol Rasulov', boshlanish_sana: '2024-09-01', tugash_sana: '2025-06-30', dars_kunlari: ['Payshanba', 'Juma'], dars_boshlanish: '13:00', dars_tugash: '15:00', xona: 'D401', holati: 'aktiv', oquvchilar_soni: 15 }
+    ];
+
+    const demoAttendance = [
+      { student_id: 1, guruh: '1-B', kurs: 1, sana: '2024-12-01', dars_mavzusi: 'Matematika', keldi: true, kelgan_vaqt: '09:00', kelmagan: false, kechikdi: false },
+      { student_id: 2, guruh: '1-B', kurs: 1, sana: '2024-12-01', dars_mavzusi: 'Matematika', keldi: true, kelgan_vaqt: '09:05', kelmagan: false, kechikdi: false },
+      { student_id: 3, guruh: '2-V', kurs: 2, sana: '2024-12-01', dars_mavzusi: 'Fizika', keldi: false, kelmagan: true, kechikdi: false },
+      { student_id: 4, guruh: '2-V', kurs: 2, sana: '2024-12-01', dars_mavzusi: 'Fizika', keldi: true, kelgan_vaqt: '11:10', kelmagan: false, kechikdi: false },
+      { student_id: 5, guruh: '3-G', kurs: 3, sana: '2024-12-01', dars_mavzusi: 'Kimya', keldi: true, kelgan_vaqt: '08:05', kelmagan: false, kechikdi: false },
+      { student_id: 6, guruh: '3-G', kurs: 3, sana: '2024-12-01', dars_mavzusi: 'Kimya', keldi: false, kelmagan: true, kechikdi: false },
+      { student_id: 7, guruh: '4-D', kurs: 4, sana: '2024-12-01', dars_mavzusi: 'Tarix', keldi: true, kelgan_vaqt: '13:10', kelmagan: false, kechikdi: false },
+      { student_id: 8, guruh: '4-D', kurs: 4, sana: '2024-12-01', dars_mavzusi: 'Tarix', keldi: true, kelgan_vaqt: '13:05', kelmagan: false, kechikdi: false },
+      { student_id: 9, guruh: '5-E', kurs: 5, sana: '2024-12-01', dars_mavzusi: 'Biologiya', keldi: true, kelgan_vaqt: '10:00', kelmagan: false, kechikdi: false },
+      { student_id: 10, guruh: '5-E', kurs: 5, sana: '2024-12-01', dars_mavzusi: 'Biologiya', keldi: false, kelmagan: true, kechikdi: false }
+    ];
+
+    const demoHomework = [
+      { id: 1, nomi: 'Matematika masalasi', fan: 'Matematika', guruh: '1-B', berilgan_sana: '2024-12-01', deadline: '2024-12-08', status: 'topshirilgan', max_ball: 100, joriy_ball: 95, izoh: 'Yaxshi ishladi' },
+      { id: 2, nomi: 'Fizika yechimi', fan: 'Fizika', guruh: '2-V', berilgan_sana: '2024-12-01', deadline: '2024-12-08', status: 'topshirilgan', max_ball: 100, joriy_ball: 88, izoh: 'Yaxshi' },
+      { id: 3, nomi: 'Kimya savollari', fan: 'Kimya', guruh: '3-G', berilgan_sana: '2024-12-01', deadline: '2024-12-08', status: 'topshirilmoqda', max_ball: 100, joriy_ball: null, izoh: 'Tushunib berildi' },
+      { id: 4, nomi: 'Tarix mavzui', fan: 'Tarix', guruh: '4-D', berilgan_sana: '2024-12-01', deadline: '2024-12-08', status: 'topshirilgan', max_ball: 100, joriy_ball: 92, izoh: 'Qiyin bo\'lib turdi' },
+      { id: 5, nomi: 'Biologiya testi', fan: 'Biologiya', guruh: '5-E', berilgan_sana: '2024-12-01', deadline: '2024-12-08', status: 'topshirilmoqda', max_ball: 100, joriy_ball: null, izoh: 'Tugallanadi' }
+    ];
+
+    const demoPayments = [
+      { id: 1, oquvchi_id: 1, oylik_kurs_narxi: 500000, tolangan_summa: 500000, qolgan_qarz: 0, tolov_sana: '2024-12-01', tolov_turi: 'Click', tolov_holati: 'tolangan' },
+      { id: 2, oquvchi_id: 2, oylik_kurs_narxi: 500000, tolangan_summa: 250000, qolgan_qarz: 250000, tolov_sana: '2024-12-01', tolov_turi: 'Payme', tolov_holati: 'qisman_tolangan' },
+      { id: 3, oquvchi_id: 3, oylik_kurs_narxi: 600000, tolangan_summa: 0, qolgan_qarz: 600000, tolov_sana: '2024-12-01', tolov_turi: 'Naqd', tolov_holati: 'qarzdor' },
+      { id: 4, oquvchi_id: 4, oylik_kurs_narxi: 500000, tolangan_summa: 500000, qolgan_qarz: 0, tolov_sana: '2024-12-01', tolov_turi: 'Uzum', tolov_holati: 'tolangan' },
+      { id: 5, oquvchi_id: 5, oylik_kurs_narxi: 600000, tolangan_summa: 600000, qolgan_qarz: 0, tolov_sana: '2024-12-01', tolov_turi: 'Bank', tolov_holati: 'tolangan' },
+      { id: 6, oquvchi_id: 6, oylik_kurs_narxi: 500000, tolangan_summa: 250000, qolgan_qarz: 250000, tolov_sana: '2024-12-01', tolov_turi: 'Click', tolov_holati: 'qisman_tolangan' },
+      { id: 7, oquvchi_id: 7, oylik_kurs_narxi: 500000, tolangan_summa: 500000, qolgan_qarz: 0, tolov_sana: '2024-12-01', tolov_turi: 'Payme', tolov_holati: 'tolangan' },
+      { id: 8, oquvchi_id: 8, oylik_kurs_narxi: 500000, tolangan_summa: 0, qolgan_qarz: 500000, tolov_sana: '2024-12-01', tolov_turi: 'Bank', tolov_holati: 'qarzdor' },
+      { id: 9, oquvchi_id: 9, oylik_kurs_narxi: 600000, tolangan_summa: 600000, qolgan_qarz: 0, tolov_sana: '2024-12-01', tolov_turi: 'Uzum', tolov_holati: 'tolangan' },
+      { id: 10, oquvchi_id: 10, oylik_kurs_narxi: 500000, tolangan_summa: 0, qolgan_qarz: 500000, tolov_sana: '2024-12-01', tolov_turi: 'Click', tolov_holati: 'qarzdor' }
+    ];
+
+    const demoNotifications = [
+      { id: 1, msg: 'Yangi oquvchi qo\'shildi: Ali Valiyev', vaqti: '2024-12-01 09:00', oqilgan: false, turi: 'yangi_oquvchi' },
+      { id: 2, msg: 'Dars boshlanishiga yaqin: 15 daqiqa', vaqti: '2024-12-01 09:00', oqilgan: false, turi: 'dars_ boshlaadi' },
+      { id: 3, msg: "Ali Valiyev darsga kelmadi", vaqti: '2024-12-01 09:30', oqilgan: false, turi: 'kelmadi' },
+      { id: 4, msg: 'Botir Tursunov kechikdi', vaqti: '2024-12-01 10:00', oqilgan: false, turi: 'kechikdi' },
+      { id: 5, msg: 'New homework berildi: Matematika masalasi', vaqti: '2024-12-01 09:00', oqilgan: false, turi: 'yangi_hw' },
+      { id: 6, msg: "Qarz muddati keldi: Jamshid Xolmurodov", vaqti: '2024-12-01 09:00', oqilgan: false, turi: 'qarz' },
+      { id: 7, msg: 'Yangi guruh yaratildi: 6-B guruh', vaqti: '2024-12-01 08:00', oqilgan: false, turi: 'yangi_guruh' }
+    ];
+
+    const demoSchedule = [
+      { guruh: '1-B', kurs: 1, sana: '2024-12-02', dars_mavzusi: 'Matematika', oqituvchi: 'Husan Qodirov', boshlanish: '09:00', tugash: '11:00', xona: 'A101' },
+      { guruh: '1-V', kurs: 1, sana: '2024-12-02', dars_mavzusi: 'Matematika', oqituvchi: 'Husan Qodirov', boshlanish: '10:00', tugash: '12:00', xona: 'A102' },
+      { guruh: '2-V', kurs: 2, sana: '2024-12-02', dars_mavzusi: 'Fizika', oqituvchi: 'Doston Akramov', boshlanish: '11:00', tugash: '13:00', xona: 'B201' },
+      { guruh: '3-G', kurs: 3, sana: '2024-12-02', dars_mavzusi: 'Kimya', oqituvchi: 'Shohjahon Boburjonov', boshlanish: '08:00', tugash: '10:00', xona: 'C301' },
+      { guruh: '4-D', kurs: 4, sana: '2024-12-02', dars_mavzusi: 'Tarix', oqituvchi: 'Mirjalol Rasulov', boshlanish: '13:00', tugash: '15:00', xona: 'D401' },
+      { guruh: '5-E', kurs: 5, sana: '2024-12-02', dars_mavzusi: 'Biologiya', oqituvchi: 'Javohir Irismetov', boshlanish: '09:00', tugash: '11:00', xona: 'E501' }
+    ];
+
+    // ============================================
+    // APP STATE
+    // ============================================
+    let currentUser = null;
+    let currentRole = null;
+    let lightMode = true;
+
+    // Initialize
+    function initApp() {
+      seedData();
+      lightMode = localStorage.getItem('lightMode') !== 'false';
+      document.documentElement.setAttribute('class', lightMode ? 'light' : 'dark');
+      const storedUser = localStorage.getItem('currentUser');
+      if (storedUser) {
+        currentUser = JSON.parse(storedUser);
+        currentRole = currentUser.role;
+        document.getElementById('loginPage').classList.add('hidden');
+        document.getElementById('appPage').classList.remove('hidden');
+        updateSidebar();
+        updateNotificationBadge();
+        showPage('dashboard');
+      } else {
+        showPage('login');
+      }
+    }
+
+    function seedData() {
+      const keys = {
+        students: demoStudents, teachers: demoTeachers, groups: demoGroups,
+        attendance: demoAttendance, homework: demoHomework, payments: demoPayments,
+        notifications: demoNotifications, schedule: demoSchedule,
+        courses: [
+          { id: 1, nomi: 'Matematika', narx: 500000, davomiyligi: '3 oy' },
+          { id: 2, nomi: 'Fizika', narx: 500000, davomiyligi: '3 oy' },
+          { id: 3, nomi: 'Kimya', narx: 600000, davomiyligi: '4 oy' },
+          { id: 4, nomi: 'Tarix', narx: 450000, davomiyligi: '2 oy' },
+          { id: 5, nomi: 'Biologiya', narx: 500000, davomiyligi: '3 oy' }
+        ],
+        rooms: ['A101', 'A102', 'B201', 'C301', 'D401', 'E501'],
+        checkin: [],
+        settings: { markaz_nomi: "O'quv Markazi", telefon: '+998 90 123 45 67', manzil: 'Toshkent sh., Chilonzor tumani', ish_vaqti: '09:00 - 18:00' }
+      };
+      Object.keys(keys).forEach(k => {
+        if (!localStorage.getItem(k)) localStorage.setItem(k, JSON.stringify(keys[k]));
+      });
+    }
+
+    // Auth Functions
+    function togglePasswordVisibility() {
+      const passwordInput = document.getElementById('loginPassword');
+      const eyeIcon = document.getElementById('eyeIcon');
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        eyeIcon.classList.remove('fa-eye');
+        eyeIcon.classList.add('fa-eye-slash');
+      } else {
+        passwordInput.type = 'password';
+        eyeIcon.classList.remove('fa-eye-slash');
+        eyeIcon.classList.add('fa-eye');
+      }
+    }
+
+    function handleLogin() {
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      let user = null;
+      if (username === 'admin' && password === 'admin123') {
+        user = { username: 'admin', role: 'admin', ism: 'Administrator', familya: '' };
+      } else {
+        const teachers = JSON.parse(localStorage.getItem('teachers') || '[]');
+        const t = teachers.find(t => (t.login === username || t.telefon === username) && t.parol === password);
+        if (t) {
+          user = { username: t.login, role: 'teacher', ism: t.ism, familya: t.familya, teacherId: t.id, guruhlar: t.guruhlar || [] };
+        } else if (username === 'teacher1' && password === 'teacher123') {
+          user = { username: 'teacher1', role: 'teacher', ism: 'Husan', familya: 'Qodirov', teacherId: 1, guruhlar: ['1-B', '3-G'] };
+        }
+      }
+
+      if (!user) { showAlert("Username yoki parol noto'g'ri!", 'error'); return; }
+
+      currentUser = user;
+      currentRole = user.role;
+      localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+      document.getElementById('loginPage').classList.add('hidden');
+      document.getElementById('appPage').classList.remove('hidden');
+      document.getElementById('loginUsername').value = '';
+      document.getElementById('loginPassword').value = '';
+      updateSidebar();
+      updateNotificationBadge();
+      showPage('dashboard');
+      showAlert(user.role === 'admin' ? 'Adminga xush kelibsiz!' : "O'qituvchiga xush kelibsiz!", 'success');
+    }
+
+    function handleLogout() {
+      currentUser = null;
+      currentRole = null;
+      localStorage.removeItem('currentUser');
+      document.getElementById('appPage').classList.add('hidden');
+      document.getElementById('loginPage').classList.remove('hidden');
+      document.getElementById('contentArea').innerHTML = '';
+      showAlert('Tizimdan chiqdingiz!', 'success');
+    }
+
+    function checkAuth() { return currentRole; }
+    function isAdmin() { return currentRole === 'admin'; }
+    function isTeacher() { return currentRole === 'teacher'; }
+
+    // ============================================
+    // UTILS
+    // ============================================
+    function showAlert(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = `toast-item toast-${type}`;
+      toast.innerHTML = `<div class="toast-title">${type === 'error' ? 'Xato!' : 'Muvaffaqiyat!'}</div><div class="toast-message">${message}</div>`;
+      container.appendChild(toast);
+      setTimeout(() => { toast.remove(); }, 3000);
+    }
+
+    let currentPage = 'dashboard';
+
+    function showPage(pageId) {
+      if (pageId === 'login') return;
+      const contentArea = document.getElementById('contentArea');
+      if (!contentArea) return;
+      currentPage = pageId;
+      contentArea.innerHTML = '';
+      updateSidebarActive();
+
+      switch(pageId) {
+        case 'dashboard': currentRole === 'admin' ? renderAdminDashboard() : renderTeacherDashboard(); break;
+        case 'students': renderStudentsPage(); break;
+        case 'teachers': renderTeachersPage(); break;
+        case 'groups': renderGroupsPage(); break;
+        case 'courses': renderCoursesPage(); break;
+        case 'attendance': renderAttendancePage(); break;
+        case 'checkin': renderCheckinPage(); break;
+        case 'schedule': renderSchedulePage(); break;
+        case 'homework': renderHomeworkPage(); break;
+        case 'payments': renderPaymentsPage(); break;
+        case 'monthlyReport': renderMonthlyReportPage(); break;
+        case 'groupReport': renderGroupReportPage(); break;
+        case 'notifications': renderNotificationsPage(); break;
+        case 'settings': renderSettingsPage(); break;
+        case 'profile': renderProfilePage(); break;
+        case 'myGroups': renderMyGroupsPage(); break;
+        case 'reports': renderReportsPage(); break;
+        default: contentArea.innerHTML = '<div class="text-center p-8"><h2 class="text-2xl">Sahifa topilmadi</h2></div>';
+      }
+    }
+
+    function toggleDarkMode() {
+      const html = document.documentElement;
+      lightMode = !lightMode;
+      html.setAttribute('class', lightMode ? 'light' : 'dark');
+      const themeIcon = document.getElementById('themeIcon');
+      if (lightMode) { themeIcon.className = 'fas fa-moon'; } else { themeIcon.className = 'fas fa-sun'; }
+      localStorage.setItem('lightMode', lightMode);
+    }
+
+    function performGlobalSearch(query) {
+      const q = (query || '').trim().toLowerCase();
+      if (q.length < 2) { showPage(currentPage); return; }
+      renderSearchResults(q);
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return '-';
+      const d = new Date(dateStr);
+      if (isNaN(d)) return dateStr;
+      return `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}.${d.getFullYear()}`;
+    }
+
+    function todayISO() { return new Date().toISOString().split('T')[0]; }
+
+    function money(n) { return Number(n || 0).toLocaleString('uz-UZ') + " so'm"; }
+
+    function studentName(id) {
+      const s = JSON.parse(localStorage.getItem('students') || '[]').find(x => x.id === Number(id));
+      return s ? `${s.ism} ${s.familya}` : 'Noma\'lum';
+    }
+
+    function updateSidebar() {
+      const menu = document.getElementById('sidebarMenu');
+      if (!menu) return;
+      const adminItems = [
+        ['dashboard', 'fa-home', 'Bosh sahifa'],
+        ['students', 'fa-user-graduate', "O'quvchilar"],
+        ['teachers', 'fa-chalkboard-teacher', "O'qituvchilar"],
+        ['groups', 'fa-users', 'Guruhlar'],
+        ['courses', 'fa-book', 'Kurslar'],
+        ['attendance', 'fa-clipboard-check', 'Davomat'],
+        ['checkin', 'fa-sign-in-alt', 'Kirish / Chiqish'],
+        ['schedule', 'fa-calendar-alt', 'Dars jadvali'],
+        ['homework', 'fa-tasks', 'Uyga vazifalar'],
+        ['payments', 'fa-money-bill-wave', "To'lovlar"],
+        ['monthlyReport', 'fa-chart-line', 'Oylik hisobot'],
+        ['groupReport', 'fa-chart-pie', 'Guruh hisoboti'],
+        ['notifications', 'fa-bell', 'Bildirishnomalar'],
+        ['profile', 'fa-user', 'Profil'],
+        ['settings', 'fa-cog', 'Sozlamalar']
+      ];
+      const teacherItems = [
+        ['dashboard', 'fa-home', 'Bosh sahifa'],
+        ['myGroups', 'fa-users', 'Mening guruhlarim'],
+        ['attendance', 'fa-clipboard-check', 'Davomat'],
+        ['schedule', 'fa-calendar-alt', 'Dars jadvali'],
+        ['homework', 'fa-tasks', 'Uyga vazifalar'],
+        ['reports', 'fa-chart-line', 'Hisobotlar'],
+        ['notifications', 'fa-bell', 'Bildirishnomalar'],
+        ['profile', 'fa-user', 'Profil'],
+        ['settings', 'fa-cog', 'Sozlamalar']
+      ];
+      const items = currentRole === 'admin' ? adminItems : teacherItems;
+      menu.innerHTML = `
+        <li class="mb-4">
+          <div class="flex items-center gap-3 px-2 py-3">
+            <div class="w-10 h-10 rounded-full bg-green-600 flex items-center justify-center"><i class="fas fa-graduation-cap text-white"></i></div>
+            <div>
+              <div class="font-bold text-sm">${currentUser ? (currentUser.ism + ' ' + (currentUser.familya || '')) : "O'quv Markazi"}</div>
+              <div class="text-xs text-gray-500">${currentRole === 'admin' ? 'Administrator' : "O'qituvchi"}</div>
+            </div>
+          </div>
+        </li>
+        ${items.map(([id, icon, label]) => `<li data-page="${id}"><a onclick="showPage('${id}')"><i class="fas ${icon} w-5"></i> ${label}</a></li>`).join('')}
+        <li class="mt-4"><a onclick="toggleDarkMode()"><i class="fas fa-moon w-5"></i> Tungi rejim</a></li>
+        <li><a onclick="handleLogout()" class="text-red-600"><i class="fas fa-sign-out-alt w-5"></i> Chiqish</a></li>
+      `;
+      updateSidebarActive();
+    }
+
+    function updateSidebarActive() {
+      document.querySelectorAll('#sidebarMenu li[data-page]').forEach(li => {
+        li.classList.toggle('active', li.dataset.page === currentPage);
+      });
+    }
+
+    function updateNotificationBadge() {
+      const badge = document.getElementById('notifBadge');
+      const list = document.getElementById('notifList');
+      if (!badge) return;
+      const notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+      const unread = notifications.filter(n => !n.oqilgan).length;
+      badge.textContent = String(unread);
+      badge.classList.toggle('hidden', unread === 0);
+      if (list) {
+        const recent = notifications.filter(n => !n.oqilgan).slice(0, 4);
+        list.innerHTML = recent.length
+          ? recent.map(n => `<a onclick="showPage('notifications')" class="text-xs block line-clamp-1 py-1">${n.msg}</a>`).join('')
+          : '<span class="text-xs text-gray-500">Yangi bildirishnomalar yo\'q</span>';
+      }
+    }
+
+    function addNotification(msg, turi = 'umumiy') {
+      const notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+      const now = new Date();
+      const vaqti = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      notifications.unshift({ id: Date.now(), msg, vaqti, oqilgan: false, turi });
+      localStorage.setItem('notifications', JSON.stringify(notifications));
+      updateNotificationBadge();
+    }
+
+    function renderSearchResults(query) {
+      const students = JSON.parse(localStorage.getItem('students') || '[]').filter(s => `${s.ism} ${s.familya} ${s.telefon} ${s.guruh}`.toLowerCase().includes(query));
+      const teachers = JSON.parse(localStorage.getItem('teachers') || '[]').filter(t => `${t.ism} ${t.familya} ${t.telefon} ${t.mutaxassisligi}`.toLowerCase().includes(query));
+      const groups = JSON.parse(localStorage.getItem('groups') || '[]').filter(g => `${g.nomi} ${g.xona}`.toLowerCase().includes(query));
+
+      document.getElementById('contentArea').innerHTML = `
+        <div class="bg-base-100 rounded-xl p-4 shadow-sm">
+          <h2 class="text-xl font-bold mb-4">"${query}" bo'yicha natijalar</h2>
+          ${students.length ? `<h3 class="font-medium mb-2">O'quvchilar (${students.length})</h3><div class="space-y-2 mb-4">${students.map(s => `<div class="flex justify-between items-center border-b pb-2"><span>${s.ism} ${s.familya} — ${s.guruh}</span>${isAdmin() ? `<button class="btn btn-xs btn-outline" onclick="openStudentModal(${s.id}, 'edit')">Ochish</button>` : ''}</div>`).join('')}</div>` : ''}
+          ${teachers.length ? `<h3 class="font-medium mb-2">O'qituvchilar (${teachers.length})</h3><div class="space-y-2 mb-4">${teachers.map(t => `<div class="border-b pb-2">${t.ism} ${t.familya} — ${t.mutaxassisligi}</div>`).join('')}</div>` : ''}
+          ${groups.length ? `<h3 class="font-medium mb-2">Guruhlar (${groups.length})</h3><div class="space-y-2">${groups.map(g => `<div class="border-b pb-2">${g.nomi} — ${g.xona} — ${g.dars_boshlanish}-${g.dars_tugash}</div>`).join('')}</div>` : ''}
+          ${!students.length && !teachers.length && !groups.length ? '<p class="text-gray-500">Hech narsa topilmadi</p>' : ''}
+        </div>`;
+    }
+
+    // ============================================
+    // ALL MODULE FUNCTIONS (inline)
+    // ============================================
+
+    // Students Module
+    const studentFilter = { search: '', group: '', course: '', status: '', page: 1 };
+
+    function setStudentFilter(key, value) {
+      studentFilter[key] = value;
+      studentFilter.page = 1;
+      renderStudentsPage();
+      const input = document.getElementById('studentSearch');
+      if (input && key === 'search') { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
+    }
+
+    function setStudentPage(page) {
+      studentFilter.page = page;
+      renderStudentsPage();
+    }
+
+    function renderStudentsPage() {
+      const students = JSON.parse(localStorage.getItem('students') || '[]');
+      const groups = JSON.parse(localStorage.getItem('groups') || '[]');
+      const teachers = JSON.parse(localStorage.getItem('teachers') || '[]');
+
+      const uniqueGroups = [...new Set(groups.map(g => g.nomi))];
+
+      const search = studentFilter.search;
+      const groupFilter = studentFilter.group;
+      const courseFilter = studentFilter.course;
+      const statusFilter = studentFilter.status;
+
+      let filteredStudents = students.filter(s => {
+        const matchesSearch = search ? `${s.ism} ${s.familya} ${s.telefon} ${s.guruh}`.toLowerCase().includes(search.toLowerCase()) : true;
+        const matchesGroup = !groupFilter || s.guruh === groupFilter ? true : false;
+        const matchesCourse = !courseFilter || s.kurs == courseFilter ? true : false;
+        const matchesStatus = !statusFilter || s.holati === statusFilter ? true : false;
+        return matchesSearch && matchesGroup && matchesCourse && matchesStatus;
+      });
+
+      filteredStudents.sort((a, b) => a.ism.localeCompare(b.ism));
+
+      const pageSize = 10;
+      const totalPages = Math.max(1, Math.ceil(filteredStudents.length / pageSize));
+      const currentPage = Math.min(studentFilter.page, totalPages);
+      const startIdx = (currentPage - 1) * pageSize;
+      const endIdx = startIdx + pageSize;
+      const pageStudents = filteredStudents.slice(startIdx, endIdx);
+
+      const html = `
+        <div class="bg-base-100 rounded-xl p-4 shadow-sm mb-6">
+          <div class="flex gap-2 mb-3">
+            <button onclick="openStudentModal()" class="btn btn-primary"><i class="fas fa-user-plus"></i> Yangi oquvchi qo'shish</button>
+            <div class="w-64">
+              <input type="text" id="studentSearch" class="input input-bordered w-full" placeholder="Ism, telefon yoki guruh orqali qidirish..." value="${search}" oninput="setStudentFilter('search', this.value)" />
+            </div>
+            <select id="studentGroupFilter" class="select select-bordered w-48" onchange="setStudentFilter('group', this.value)">
+              <option value="">Barcha guruhlar</option>
+              ${uniqueGroups.map(g => `<option value="${g}" ${groupFilter === g ? 'selected' : ''}>${g}</option>`).join('')}
+            </select>
+            <select id="studentCourseFilter" class="select select-bordered w-32 ml-2" onchange="setStudentFilter('course', this.value)">
+              <option value="">Barcha kurslar</option>
+              ${[1, 2, 3, 4, 5].map(c => `<option value="${c}" ${courseFilter == c ? 'selected' : ''}>${c}-kurs</option>`).join('')}
+            </select>
+            <select id="studentStatusFilter" class="select select-bordered w-32 ml-2" onchange="setStudentFilter('status', this.value)">
+              <option value="">Barcha holatlar</option>
+              ${['faol', 'nofaol', 'tugatgan'].map(h => `<option value="${h}" ${statusFilter === h ? 'selected' : ''}>${h === 'faol' ? 'Faol' : h === 'nofaol' ? 'Nofaol' : 'Tugatgan'}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="table w-full">
+            <thead>
+              <tr>
+                <th class="text-left">ID</th>
+                <th class="text-left">Ism</th>
+                <th class="text-left">Familiya</th>
+                <th class="text-left">Telefon</th>
+                <th class="text-left">Guruh</th>
+                <th class="text-left">Kurs</th>
+                <th class="text-left">Oqituvchi</th>
+                <th class="text-left">Holati</th>
+                <th class="text-left">To'lov holati</th>
+                <th class="text-left">Amal</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${pageStudents.map(student => {
+                const teacher = teachers.find(t => t.guruhlar && t.guruhlar.includes(student.guruh));
+                const statusText = student.holati === 'faol' ? 'Faol' : student.holati === 'nofaol' ? 'Nofaol' : 'Tugatgan';
+                const statusColor = student.holati === 'faol' ? 'bg-green-100 text-green-800' : student.holati === 'nofaol' ? 'bg-red-100 text-red-800' : 'bg-gray-100 text-gray-700';
+
+                return `
+                  <tr class="border-b transition-colors hover:bg-gray-50">
+                    <td class="font-mono text-sm">${student.id}</td>
+                    <td>${student.ism}</td>
+                    <td>${student.familya}</td>
+                    <td>${student.telefon}</td>
+                    <td>${student.guruh}</td>
+                    <td class="text-center">${student.kurs}</td>
+                    <td>${teacher ? teacher.ism : 'No name'}</td>
+                    <td><span class="px-2 py-1 rounded ${statusColor} text-xs">${statusText}</span></td>
+                    <td>${student.tolov_holati}</td>
+                    <td class="flex gap-2">
+                      <button onclick="openStudentModal(${student.id}, 'edit')" class="btn btn-sm btn-outline">Tahrirlash</button>
+                      <button onclick="deleteStudent(${student.id})" class="btn btn-sm btn-danger">Ochirish</button>
+                    </td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+
+        ${totalPages > 1 ? `
+          <div class="mt-4 flex justify-center">
+            ${Array.from({ length: totalPages }, (_, i) => i + 1).map(page => `
+              <button onclick="setStudentPage(${page})" class="btn btn-ghost ${page === currentPage ? 'active bg-green-100' : ''} ml-1">${page}</button>
+            `).join('')}
+          </div>
+        ` : ''}
+      `;
+
+      document.getElementById('contentArea').innerHTML = html;
+    }
+
+    function openStudentModal(studentId = null, mode = 'add') {
+      const students = JSON.parse(localStorage.getItem('students') || '[]');
+      const teachers = JSON.parse(localStorage.getItem('teachers') || '[]');
+      const groups = JSON.parse(localStorage.getItem('groups') || '[]');
+
+      let student = null;
+      if (studentId) { student = students.find(s => s.id === studentId); }
+
+      const modeText = mode === 'add' ? 'Yangi oquvchi qo\'shish' : 'Oquvchini tahrirlash';
+      const submitText = mode === 'add' ? 'Saqlash' : 'Saqlash';
+
+      const html = `
+        <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+          <div class="card w-full max-w-md bg-base-100 shadow-2xl">
+            <div class="card-header"><h3 class="card-title">${modeText}</h3></div>
+            <form id="studentForm" class="card-body">
+              ${studentId ? `<input type="hidden" id="editStudentId" value="${studentId}">` : ''}
+
+              <div class="form-control"><label class="label"><span class="label-text">Ism</span></label><input type="text" id="studentFirstName" class="input input-bordered" placeholder="Ism" value="${student ? student.ism : ''}" required /></div>
+              <div class="form-control"><label class="label"><span class="label-text">Familiya</span></label><input type="text" id="studentLastName" class="input input-bordered" placeholder="Familiya" value="${student ? student.familya : ''}" required /></div>
+              <div class="form-control"><label class="label"><span class="label-text">Telefon raqami</span></label><input type="tel" id="studentPhone" class="input input-bordered" placeholder="+998901234567" value="${student ? student.telefon : ''}" required /></div>
+              <div class="form-control"><label class="label"><span class="label-text">Ota-ona telefon</span></label><input type="tel" id="studentParentPhone" class="input input-bordered" placeholder="+998999888777" value="${student ? student.ota_telefon : ''}" /></div>
+              <div class="form-control"><label class="label"><span class="label-text">Tug'ilgan sana</span></label><input type="date" id="studentBirthDate" class="input input-bordered" value="${student ? student.tugilgan_sana : ''}" required /></div>
+              <input type="hidden" id="studentGender" value="${student ? student.jinsi : 'Erkak'}">
+              <div class="form-control"><label class="label"><span class="label-text">Jinsi</span></label><div class="grid grid-cols-2 gap-2"><button type="button" data-gender="Erkak" class="btn btn-sm btn-outline w-full ${student && student.jinsi === 'Erkak' ? 'bg-green-100 text-green-800' : ''}" onclick="setGender('Erkak')">Erkak</button><button type="button" data-gender="Ayol" class="btn btn-sm btn-outline w-full ${student && student.jinsi === 'Ayol' ? 'bg-green-100 text-green-800' : ''}" onclick="setGender('Ayol')">Ayol</button></div></div>
+              <div class="form-control"><label class="label"><span class="label-text">Kurs</span></label><select id="studentCourse" class="select select-bordered w-full"><option value="1" ${student && student.kurs === 1 ? 'selected' : ''}>1-kurs</option><option value="2" ${student && student.kurs === 2 ? 'selected' : ''}>2-kurs</option><option value="3" ${student && student.kurs === 3 ? 'selected' : ''}>3-kurs</option><option value="4" ${student && student.kurs === 4 ? 'selected' : ''}>4-kurs</option><option value="5" ${student && student.kurs === 5 ? 'selected' : ''}>5-kurs</option></select></div>
+              <div class="form-control"><label class="label"><span class="label-text">Guruh</span></label><select id="studentGroup" class="select select-bordered w-full">${groups.map(g => `<option value="${g.nomi}" ${student && student.guruh === g.nomi ? 'selected' : ''}>${g.nomi}</option>`).join('')}</select></div>
+              <div class="form-control"><label class="label"><span class="label-text">Oqituvchi</span></label><select id="studentTeacher" class="select select-bordered w-full">${teachers.map(t => `<option value="${t.login}" ${student && student.oqituvchi === t.login ? 'selected' : ''}>${t.ism} ${t.familya}</option>`).join('')}</select></div>
+              <div class="form-control"><label class="label"><span class="label-text">Kirish sanasi</span></label><input type="date" id="studentEnrollmentDate" class="input input-bordered" value="${student ? student.kirish_sana : new Date().toISOString().split('T')[0]}" required /></div>
+              <div class="form-control"><label class="label"><span class="label-text">Holati</span></label><select id="studentStatus" class="select select-bordered w-full"><option value="faol" ${student && student.holati === 'faol' ? 'selected' : ''}>Faol</option><option value="nofaol" ${student && student.holati === 'nofaol' ? 'selected' : ''}>Nofaol</option><option value="tugatgan" ${student && student.holati === 'tugatgan' ? 'selected' : ''}>Tugatgan</option></select></div>
+              <div class="form-control"><label class="label"><span class="label-text">To'lov holati</span></label><select id="studentPaymentStatus" class="select select-bordered w-full"><option value="tolangan" ${student && student.tolov_holati === 'tolangan' ? 'selected' : ''}>To'langan</option><option value="qisman_tolangan" ${student && student.tolov_holati === 'qisman_tolangan' ? 'selected' : ''}>Qisman to'langan</option><option value="qarzdor" ${student && student.tolov_holati === 'qarzdor' ? 'selected' : ''}>Qarzdor</option></select></div>
+              <div class="form-control"><label class="label"><span class="label-text">Izoh</span></label><textarea id="studentNote" class="textarea textarea-bordered" placeholder="Izoh...">${student ? student.izoh : ''}</textarea></div>
+            </form>
+            <div class="card-footer"><button type="button" onclick="closeStudentModal()" class="btn btn-outline">Bekor qilish</button><button type="button" onclick="saveStudent(${studentId || 0}, '${mode}')" class="btn btn-primary">${submitText}</button></div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('modalContainer').innerHTML = html;
+      document.getElementById('studentForm').reset();
+    }
+
+    function setGender(gender) {
+      const hidden = document.getElementById('studentGender');
+      if (hidden) hidden.value = gender;
+      document.querySelectorAll('[data-gender]').forEach(btn => {
+        const active = btn.dataset.gender === gender;
+        btn.classList.toggle('bg-green-100', active);
+        btn.classList.toggle('text-green-800', active);
+      });
+    }
+
+    function saveStudent(studentId, mode) {
+      const firstName = document.getElementById('studentFirstName').value.trim();
+      const lastName = document.getElementById('studentLastName').value.trim();
+      const phone = document.getElementById('studentPhone').value.trim();
+      const parentPhone = document.getElementById('studentParentPhone').value.trim();
+      const birthDate = document.getElementById('studentBirthDate').value;
+      const gender = document.getElementById('studentGender')?.value || 'Erkak';
+      const course = parseInt(document.getElementById('studentCourse').value);
+      const group = document.getElementById('studentGroup').value;
+      const teacher = document.getElementById('studentTeacher').value;
+      const enrollmentDate = document.getElementById('studentEnrollmentDate').value;
+      const status = document.getElementById('studentStatus').value;
+      const paymentStatus = document.getElementById('studentPaymentStatus').value;
+      const note = document.getElementById('studentNote').value.trim();
+
+      if (!firstName || !lastName || !phone) { showAlert('Iltimos, majburiy maydonlarni toldiring!', 'error'); return; }
+
+      let students = JSON.parse(localStorage.getItem('students') || '[]');
+
+      if (mode === 'add') {
+        const newStudent = { id: Date.now(), ism: firstName, familya: lastName, telefon: phone, ota_telefon: parentPhone, tugilgan_sana: birthDate, jinsi: gender, kurs: course, guruh: group || 'Tanlanmagan', oqituvchi: teacher || 'Tanlanmagan', kirish_sana: enrollmentDate, holati: status, tolov_holati: paymentStatus, izoh: note };
+        students.push(newStudent);
+        showAlert('Oquvchi muvaffaqiyatli qo\'shildi!', 'success');
+      } else {
+        const index = students.findIndex(s => s.id === studentId);
+        if (index !== -1) {
+          students[index] = { ...students[index], ism: firstName, familya: lastName, telefon: phone, ota_telefon: parentPhone, tugilgan_sana: birthDate, jinsi: gender, kurs: course, guruh: group || students[index].guruh, oqituvchi: teacher || students[index].oqituvchi, kirish_sana: enrollmentDate, holati: status, tolov_holati: paymentStatus, izoh: note };
+          showAlert('Oquvchi ma\'lumotlari muvaffaqiyatli tahrirlandi!', 'success');
+        }
+      }
+
+      localStorage.setItem('students', JSON.stringify(students));
+      closeStudentModal();
+      renderStudentsPage();
+    }
+
+    function deleteStudent(studentId) {
+      if (confirm('Bu oquvchini ochirmoqchimisiz?')) {
+        let students = JSON.parse(localStorage.getItem('students') || '[]');
+        students = students.filter(s => s.id !== studentId);
+        localStorage.setItem('students', JSON.stringify(students));
+        showAlert('Oquvchi ochirildi!', 'success');
+        renderStudentsPage();
+      }
+    }
+
+    function closeStudentModal() { document.getElementById('modalContainer').innerHTML = ''; }
+
+    // Teachers Module
+    let teacherSearchValue = '';
+
+    function setTeacherSearch(value) {
+      teacherSearchValue = value;
+      renderTeachersPage();
+      const input = document.getElementById('teacherSearch');
+      if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
+    }
+
+    function renderTeachersPage() {
+      const teachers = JSON.parse(localStorage.getItem('teachers') || '[]');
+
+      const search = teacherSearchValue;
+      let filteredTeachers = teachers.filter(t => { if (!search) return true; const fullName = `${t.ism} ${t.familya}`.toLowerCase(); return fullName.includes(search.toLowerCase()) || t.telefon.includes(search); });
+
+      const pageSize = 10;
+      const totalPages = Math.ceil(filteredTeachers.length / pageSize);
+      const pageTeachers = filteredTeachers.slice(0, pageSize);
+
+      const html = `
+        <div class="bg-base-100 rounded-xl p-4 shadow-sm mb-6">
+          <div class="flex gap-2">
+            <button onclick="openTeacherModal()" class="btn btn-primary"><i class="fas fa-user-plus"></i> Yangi oqituvchi qo'shish</button>
+            <div class="flex-1"><input type="text" id="teacherSearch" class="input input-bordered w-full" placeholder="Ism, telefon..." value="${search}" oninput="setTeacherSearch(this.value)" /></div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="table w-full">
+            <thead>
+              <tr><th class="text-left">ID</th><th class="text-left">Ism</th><th class="text-left">Familiya</th><th class="text-left">Telefon</th><th class="text-left">Mutaxassisligi</th><th class="text-left">Guruhlar</th><th class="text-left">Ish boshlagan</th><th class="text-left">Holati</th><th class="text-left">Amal</th></tr>
+            </thead>
+            <tbody>
+              ${pageTeachers.map(teacher => {
+                const statusText = teacher.holati === 'faol' ? 'Faol' : 'Nofaol';
+                const statusColor = teacher.holati === 'faol' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800';
+                return `<tr class="border-b transition-colors hover:bg-gray-50"><td class="font-mono text-sm">${teacher.id}</td><td>${teacher.ism}</td><td>${teacher.familya}</td><td>${teacher.telefon}</td><td>${teacher.mutaxassisligi}</td><td>${teacher.guruhlar.join(', ')}</td><td>${formatDate(teacher.ish_boshlagan_sana)}</td><td><span class="px-2 py-1 rounded ${statusColor} text-xs">${statusText}</span></td><td class="flex gap-2"><button onclick="openTeacherModal(${teacher.id}, 'edit')" class="btn btn-sm btn-outline">Tahrirlash</button><button onclick="deleteTeacher(${teacher.id})" class="btn btn-sm btn-danger">Ochirish</button></td></tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      document.getElementById('contentArea').innerHTML = html;
+    }
+
+    function openTeacherModal(teacherId = null, mode = 'add') {
+      const teachers = JSON.parse(localStorage.getItem('teachers') || '[]');
+      const groups = JSON.parse(localStorage.getItem('groups') || '[]');
+
+      let teacher = null;
+      if (teacherId) { teacher = teachers.find(t => t.id === teacherId); }
+
+      const modeText = mode === 'add' ? 'Yangi oqituvchi qo\'shish' : 'Oqituvchini tahrirlash';
+
+      const html = `
+        <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+          <div class="card w-full max-w-md bg-base-100 shadow-2xl">
+            <div class="card-header"><h3 class="card-title">${modeText}</h3></div>
+            <form id="teacherForm" class="card-body">
+              ${teacherId ? `<input type="hidden" id="editTeacherId" value="${teacherId}">` : ''}
+              <div class="form-control"><label class="label"><span class="label-text">Ism</span></label><input type="text" id="teacherFirstName" class="input input-bordered" placeholder="Ism" value="${teacher ? teacher.ism : ''}" required /></div>
+              <div class="form-control"><label class="label"><span class="label-text">Familiya</span></label><input type="text" id="teacherLastName" class="input input-bordered" placeholder="Familiya" value="${teacher ? teacher.familya : ''}" required /></div>
+              <div class="form-control"><label class="label"><span class="label-text">Telefon raqami</span></label><input type="tel" id="teacherPhone" class="input input-bordered" placeholder="+998901234567" value="${teacher ? teacher.telefon : ''}" required /></div>
+              <div class="form-control"><label class="label"><span class="label-text">Login</span></label><input type="text" id="teacherLogin" class="input input-bordered" placeholder="Login" value="${teacher ? teacher.login : ''}" required /></div>
+              <div class="form-control"><label class="label"><span class="label-text">Parol</span></label><input type="password" id="teacherPassword" class="input input-bordered" placeholder="Parol" value="${teacher ? teacher.parol : ''}" required /></div>
+              <div class="form-control"><label class="label"><span class="label-text">Mutaxassisligi</span></label><input type="text" id="teacherSpecialty" class="input input-bordered" placeholder="Mutaxassisligi" value="${teacher ? teacher.mutaxassisligi : ''}" required /></div>
+              <div class="form-control"><label class="label"><span class="label-text">Guruhlar</span></label><select id="teacherGroups" class="select select-bordered w-full" multiple>${groups.map(g => `<option value="${g.nomi}" ${teacher && teacher.guruhlar.includes(g.nomi) ? 'selected' : ''}>${g.nomi}</option>`).join('')}</select></div>
+              <div class="form-control"><label class="label"><span class="label-text">Ish boshlagan sana</span></label><input type="date" id="teacherStartDate" class="input input-bordered" value="${teacher ? teacher.ish_boshlagan_sana : new Date().toISOString().split('T')[0]}" required /></div>
+              <div class="form-control"><label class="label"><span class="label-text">Holati</span></label><select id="teacherStatus" class="select select-bordered w-full"><option value="faol" ${teacher && teacher.holati === 'faol' ? 'selected' : ''}>Faol</option><option value="nofaol" ${teacher && teacher.holati === 'nofaol' ? 'selected' : ''}>Nofaol</option></select></div>
+              <div class="form-control"><label class="label"><span class="label-text">Oylik maoshi</span></label><input type="number" id="teacherSalary" class="input input-bordered" placeholder="Oylik maoshi" value="${teacher ? teacher.oylik_maoshi : ''}" /></div>
+            </form>
+            <div class="card-footer"><button type="button" onclick="closeTeacherModal()" class="btn btn-outline">Bekor qilish</button><button type="button" onclick="saveTeacher(${teacherId || 0}, '${mode}')" class="btn btn-primary">Saqlash</button></div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('modalContainer').innerHTML = html;
+    }
+
+    function saveTeacher(teacherId, mode) {
+      const firstName = document.getElementById('teacherFirstName').value.trim();
+      const lastName = document.getElementById('teacherLastName').value.trim();
+      const phone = document.getElementById('teacherPhone').value.trim();
+      const login = document.getElementById('teacherLogin').value.trim();
+      const password = document.getElementById('teacherPassword').value;
+      const specialty = document.getElementById('teacherSpecialty').value.trim();
+      const groupsSelect = document.getElementById('teacherGroups');
+      const selectedGroups = Array.from(groupsSelect.selectedOptions).map(opt => opt.value);
+      const startDate = document.getElementById('teacherStartDate').value;
+      const status = document.getElementById('teacherStatus').value;
+      const salary = parseInt(document.getElementById('teacherSalary').value) || 0;
+
+      if (!firstName || !lastName || !phone || !login || !password || !specialty) { showAlert('Iltimos, majburiy maydonlarni toldiring!', 'error'); return; }
+
+      let teachers = JSON.parse(localStorage.getItem('teachers') || '[]');
+
+      if (mode === 'add') {
+        const newTeacher = { id: Date.now(), ism: firstName, familya: lastName, telefon: phone, login, parol: password, mutaxassisligi: specialty, guruhlar: selectedGroups, ish_boshlagan_sana: startDate, holati: status, oylik_maoshi: salary };
+        teachers.push(newTeacher);
+        showAlert('Oqituvchi muvaffaqiyatli qo\'shildi!', 'success');
+      } else {
+        const index = teachers.findIndex(t => t.id === teacherId);
+        if (index !== -1) {
+          teachers[index] = { ...teachers[index], ism: firstName, familya: lastName, telefon: phone, login, parol: password, mutaxassisligi: specialty, guruhlar: selectedGroups, ish_boshlagan_sana: startDate, holati: status, oylik_maoshi: salary };
+          showAlert('Oqituvchi ma\'lumotlari muvaffaqiyatli tahrirlandi!', 'success');
+        }
+      }
+
+      localStorage.setItem('teachers', JSON.stringify(teachers));
+      closeTeacherModal();
+      renderTeachersPage();
+    }
+
+    function deleteTeacher(teacherId) {
+      if (confirm('Bu oqituvchini ochirmoqchimisiz?')) {
+        let teachers = JSON.parse(localStorage.getItem('teachers') || '[]');
+        teachers = teachers.filter(t => t.id !== teacherId);
+        localStorage.setItem('teachers', JSON.stringify(teachers));
+        showAlert('Oqituvchi ochirildi!', 'success');
+        renderTeachersPage();
+      }
+    }
+
+    function closeTeacherModal() { document.getElementById('modalContainer').innerHTML = ''; }
+
+    // Groups Module
+    function renderGroupsPage() {
+      const groups = JSON.parse(localStorage.getItem('groups') || '[]');
+      const teachers = JSON.parse(localStorage.getItem('teachers') || '[]');
+      const students = JSON.parse(localStorage.getItem('students') || '[]');
+
+      const html = `
+        <div class="bg-base-100 rounded-xl p-4 shadow-sm mb-6">
+          <div class="flex gap-2"><button onclick="openGroupModal()" class="btn btn-primary"><i class="fas fa-users-robot"></i> Yangi guruh yaratish</button></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${groups.map(group => {
+            const teacher = teachers.find(t => t.login === group.oqituvchi);
+            const groupStudents = students.filter(s => s.guruh === group.nomi);
+            const statusText = group.holati === 'aktiv' ? 'Aktiv' : 'Nofaol';
+            const statusColor = group.holati === 'aktiv' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800';
+
+            return `<div class="bg-base-100 rounded-xl p-4 shadow-sm"><div class="flex justify-between items-start mb-2"><h3 class="text-lg font-bold">${group.nomi}</h3><span class="px-2 py-1 rounded ${statusColor} text-xs">${statusText}</span></div><div class="space-y-1 text-sm mb-3"><p><span class="text-gray-500">Kurs:</span> ${group.kurs}</p><p><span class="text-gray-500">Oqituvchi:</span> ${teacher ? teacher.ism + ' ' + teacher.familya : 'Tanlanmagan'}</p><p><span class="text-gray-500">Dars kunlari:</span> ${group.dars_kunlari.join(', ')}</p><p><span class="text-gray-500">Vaqt:</span> ${group.dars_boshlanish} - ${group.dars_tugash}</p><p><span class="text-gray-500">Xona:</span> ${group.xona}</p><p><span class="text-gray-500">Oquvchilar:</span> ${groupStudents.length}/${group.oquvchilar_soni}</p></div><div class="flex gap-2"><button onclick="openGroupModal(${group.id}, 'edit')" class="btn btn-sm btn-outline">Tahrirlash</button><button onclick="deleteGroup(${group.id})" class="btn btn-sm btn-danger">Ochirish</button></div></div>`;
+          }).join('')}
+        </div>
+      `;
+
+      document.getElementById('contentArea').innerHTML = html;
+    }
+
+    function openGroupModal(groupId = null, mode = 'add') {
+      const groups = JSON.parse(localStorage.getItem('groups') || '[]');
+      const teachers = JSON.parse(localStorage.getItem('teachers') || '[]');
+
+      let group = null;
+      if (groupId) { group = groups.find(g => g.id === groupId); }
+
+      const modeText = mode === 'add' ? 'Yangi guruh yaratish' : 'Guruhni tahrirlash';
+
+      const html = `
+        <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+          <div class="card w-full max-w-md bg-base-100 shadow-2xl">
+            <div class="card-header"><h3 class="card-title">${modeText}</h3></div>
+            <form id="groupForm" class="card-body">
+              ${groupId ? `<input type="hidden" id="editGroupId" value="${groupId}">` : ''}
+              <div class="form-control"><label class="label"><span class="label-text">Guruh nomi</span></label><input type="text" id="groupName" class="input input-bordered" placeholder="Guruh nomi" value="${group ? group.nomi : ''}" required /></div>
+              <div class="form-control"><label class="label"><span class="label-text">Kurs</span></label><select id="groupCourse" class="select select-bordered w-full"><option value="1" ${group && group.kurs === 1 ? 'selected' : ''}>1-kurs</option><option value="2" ${group && group.kurs === 2 ? 'selected' : ''}>2-kurs</option><option value="3" ${group && group.kurs === 3 ? 'selected' : ''}>3-kurs</option><option value="4" ${group && group.kurs === 4 ? 'selected' : ''}>4-kurs</option><option value="5" ${group && group.kurs === 5 ? 'selected' : ''}>5-kurs</option></select></div>
+              <div class="form-control"><label class="label"><span class="label-text">Oqituvchi</span></label><select id="groupTeacher" class="select select-bordered w-full">${teachers.map(t => `<option value="${t.login}" ${group && group.oqituvchi === t.login ? 'selected' : ''}>${t.ism} ${t.familya}</option>`).join('')}</select></div>
+              <div class="form-control"><label class="label"><span class="label-text">Boshlanish sanasi</span></label><input type="date" id="groupStartDate" class="input input-bordered" value="${group ? group.boshlanish_sana : new Date().toISOString().split('T')[0]}" required /></div>
+              <div class="form-control"><label class="label"><span class="label-text">Tugash sanasi</span></label><input type="date" id="groupEndDate" class="input input-bordered" value="${group ? group.tugash_sana : ''}" /></div>
+              <div class="form-control"><label class="label"><span class="label-text">Dars kunlari (vergul bilan ajrating)</span></label><input type="text" id="groupDays" class="input input-bordered" placeholder="Dushanba, Seshanba, Chorshanba" value="${group ? group.dars_kunlari.join(', ') : ''}" required /></div>
+              <div class="form-control"><label class="label"><span class="label-text">Dars boshlanish vaqti</span></label><input type="time" id="groupStartTime" class="input input-bordered" value="${group ? group.dars_boshlanish : '09:00'}" required /></div>
+              <div class="form-control"><label class="label"><span class="label-text">Dars tugash vaqti</span></label><input type="time" id="groupEndTime" class="input input-bordered" value="${group ? group.dars_tugash : '11:00'}" required /></div>
+              <div class="form-control"><label class="label"><span class="label-text">Xona</span></label><input type="text" id="groupRoom" class="input input-bordered" placeholder="Xona" value="${group ? group.xona : ''}" required /></div>
+              <div class="form-control"><label class="label"><span class="label-text">Oquvchilar soni</span></label><input type="number" id="groupStudentCount" class="input input-bordered" value="${group ? group.oquvchilar_soni : 20}" required /></div>
+              <div class="form-control"><label class="label"><span class="label-text">Holati</span></label><select id="groupStatus" class="select select-bordered w-full"><option value="aktiv" ${group && group.holati === 'aktiv' ? 'selected' : ''}>Aktiv</option><option value="nofaol" ${group && group.holati === 'nofaol' ? 'selected' : ''}>Nofaol</option></select></div>
+            </form>
+            <div class="card-footer"><button type="button" onclick="closeGroupModal()" class="btn btn-outline">Bekor qilish</button><button type="button" onclick="saveGroup(${groupId || 0}, '${mode}')" class="btn btn-primary">Saqlash</button></div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('modalContainer').innerHTML = html;
+    }
+
+    function saveGroup(groupId, mode) {
+      const groupName = document.getElementById('groupName').value.trim();
+      const course = parseInt(document.getElementById('groupCourse').value);
+      const teacher = document.getElementById('groupTeacher').value;
+      const startDate = document.getElementById('groupStartDate').value;
+      const endDate = document.getElementById('groupEndDate').value;
+      const days = document.getElementById('groupDays').value.split(',').map(d => d.trim());
+      const startTime = document.getElementById('groupStartTime').value;
+      const endTime = document.getElementById('groupEndTime').value;
+      const room = document.getElementById('groupRoom').value.trim();
+      const studentCount = parseInt(document.getElementById('groupStudentCount').value);
+      const status = document.getElementById('groupStatus').value;
+
+      if (!groupName || !teacher || !days || !room) { showAlert('Iltimos, majburiy maydonlarni toldiring!', 'error'); return; }
+
+      let groups = JSON.parse(localStorage.getItem('groups') || '[]');
+
+      if (mode === 'add') {
+        const newGroup = { id: Date.now(), nomi: groupName, kurs: course, oqituvchi: teacher, boshlanish_sana: startDate, tugash_sana: endDate, dars_kunlari: days, dars_boshlanish: startTime, dars_tugash: endTime, xona: room, holati: status, oquvchilar_soni: studentCount };
+        groups.push(newGroup);
+        showAlert('Guruh muvaffaqiyatli yaratildi!', 'success');
+      } else {
+        const index = groups.findIndex(g => g.id === groupId);
+        if (index !== -1) {
+          groups[index] = { ...groups[index], nomi: groupName, kurs: course, oqituvchi: teacher, boshlanish_sana: startDate, tugash_sana: endDate, dars_kunlari: days, dars_boshlanish: startTime, dars_tugash: endTime, xona: room, holati: status, oquvchilar_soni: studentCount };
+          showAlert('Guruh ma\'lumotlari muvaffaqiyatli tahrirlandi!', 'success');
+        }
+      }
+
+      localStorage.setItem('groups', JSON.stringify(groups));
+      closeGroupModal();
+      renderGroupsPage();
+    }
+
+    function deleteGroup(groupId) {
+      if (confirm('Bu guruhni ochirmoqchimisiz?')) {
+        let groups = JSON.parse(localStorage.getItem('groups') || '[]');
+        groups = groups.filter(g => g.id !== groupId);
+        localStorage.setItem('groups', JSON.stringify(groups));
+        showAlert('Guruh ochirildi!', 'success');
+        renderGroupsPage();
+      }
+    }
+
+    function closeGroupModal() { document.getElementById('modalContainer').innerHTML = ''; }
+
+    // ============================================
+    // SHARED HELPERS
+    // ============================================
+    function makeChart(canvasId, config) {
+      const el = document.getElementById(canvasId);
+      if (!el || typeof Chart === 'undefined') return;
+      if (el._chart) el._chart.destroy();
+      el._chart = new Chart(el, config);
+    }
+
+    function attStatus(a) {
+      return a.holati || (a.kelmagan ? 'kelmadi' : a.kechikdi ? 'kechikdi' : 'keldi');
+    }
+
+    function teacherGroups() {
+      const groups = JSON.parse(localStorage.getItem('groups') || '[]');
+      if (isAdmin()) return groups;
+      const mine = currentUser.guruhlar || [];
+      return groups.filter(g => mine.includes(g.nomi) || g.oqituvchi === currentUser.username);
+    }
+
+    function downloadCSV(filename, rows) {
+      const csv = rows.map(r => r.map(c => '"' + String(c === null || c === undefined ? '' : c).replace(/"/g, '""') + '"').join(',')).join('\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      link.click();
+      URL.revokeObjectURL(link.href);
+      showAlert('Fayl yuklab olindi: ' + filename, 'success');
+    }
+
+    function statCard(title, value, icon, color) {
+      return `<div class="bg-base-100 rounded-xl p-4 shadow-sm">
+        <div class="flex justify-between items-center">
+          <div>
+            <p class="text-sm text-gray-500">${title}</p>
+            <p class="text-2xl font-bold mt-2">${value}</p>
+          </div>
+          <div class="w-12 h-12 rounded-full ${color} flex items-center justify-center"><i class="fas ${icon} text-xl"></i></div>
+        </div>
+      </div>`;
+    }
+
+    function pageHeader(title, subtitle) {
+      return `<div class="mb-6"><h1 class="text-2xl font-bold">${title}</h1>${subtitle ? `<p class="text-sm text-gray-500 mt-1">${subtitle}</p>` : ''}</div>`;
+    }
+
+    // ============================================
+    // ADMIN DASHBOARD
+    // ============================================
+    function renderAdminDashboard() {
+      const students = JSON.parse(localStorage.getItem('students') || '[]');
+      const teachers = JSON.parse(localStorage.getItem('teachers') || '[]');
+      const groups = JSON.parse(localStorage.getItem('groups') || '[]');
+      const payments = JSON.parse(localStorage.getItem('payments') || '[]');
+      const attendance = JSON.parse(localStorage.getItem('attendance') || '[]');
+      const schedule = JSON.parse(localStorage.getItem('schedule') || '[]');
+      const notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+
+      const activeStudents = students.filter(s => s.holati === 'faol').length;
+      const income = payments.reduce((sum, p) => sum + Number(p.tolangan_summa || 0), 0);
+      const debt = payments.reduce((sum, p) => sum + Number(p.qolgan_qarz || 0), 0);
+      const today = todayISO();
+      const todayLessons = schedule.filter(s => s.sana === today);
+      const shownLessons = todayLessons.length ? todayLessons : schedule.slice(0, 5);
+
+      const statusCounts = { keldi: 0, kechikdi: 0, kelmadi: 0 };
+      attendance.forEach(a => { statusCounts[attStatus(a)] = (statusCounts[attStatus(a)] || 0) + 1; });
+      const payCounts = { tolangan: 0, qisman_tolangan: 0, qarzdor: 0 };
+      payments.forEach(p => { payCounts[p.tolov_holati] = (payCounts[p.tolov_holati] || 0) + 1; });
+
+      document.getElementById('contentArea').innerHTML = `
+        ${pageHeader('Bosh sahifa', 'Markaz holati umumiy ko\'rinishi')}
+        <div class="grid grid-cols-1 md:grid-cols-3 grid-cols-4" style="gap:16px">
+          ${statCard("O'quvchilar", students.length + ' ta', 'fa-user-graduate', 'bg-green-100 text-green-600')}
+          ${statCard('Faol o\'quvchilar', activeStudents + ' ta', 'fa-user-check', 'bg-blue-100 text-blue-600')}
+          ${statCard("O'qituvchilar", teachers.length + ' ta', 'fa-chalkboard-teacher', 'bg-purple-100 text-purple-600')}
+          ${statCard('Guruhlar', groups.length + ' ta', 'fa-users', 'bg-yellow-100 text-yellow-600')}
+          ${statCard("Oylik tushum", money(income), 'fa-money-bill-wave', 'bg-green-100 text-green-600')}
+          ${statCard('Umumiy qarz', money(debt), 'fa-exclamation-triangle', 'bg-red-100 text-red-600')}
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2" style="gap:16px;margin-top:16px">
+          <div class="bg-base-100 rounded-xl p-4 shadow-sm">
+            <h3 class="font-bold mb-3">Davomat holati</h3>
+            <div class="chart-container"><canvas id="attendanceChart"></canvas></div>
+          </div>
+          <div class="bg-base-100 rounded-xl p-4 shadow-sm">
+            <h3 class="font-bold mb-3">To'lovlar holati</h3>
+            <div class="chart-container"><canvas id="paymentChart"></canvas></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2" style="gap:16px;margin-top:16px">
+          <div class="bg-base-100 rounded-xl p-4 shadow-sm">
+            <div class="flex justify-between items-center mb-3"><h3 class="font-bold">Bugungi darslar</h3><button onclick="showPage('schedule')" class="btn btn-sm btn-ghost">Jadval</button></div>
+            ${shownLessons.length ? shownLessons.map(s => `<div class="flex justify-between items-center border-b py-2 text-sm"><div><div class="font-medium">${s.guruh} — ${s.dars_mavzusi}</div><div class="text-xs text-gray-500">${s.oqituvchi} · ${s.xona}</div></div><span class="badge badge-success">${s.boshlanish}</span></div>`).join('') : '<p class="text-gray-500 text-sm">Darslar yo\'q</p>'}
+          </div>
+          <div class="bg-base-100 rounded-xl p-4 shadow-sm">
+            <div class="flex justify-between items-center mb-3"><h3 class="font-bold">So'nggi to'lovlar</h3><button onclick="showPage('payments')" class="btn btn-sm btn-ghost">Barchasi</button></div>
+            ${payments.slice(0, 5).map(p => `<div class="flex justify-between items-center border-b py-2 text-sm"><span>${studentName(p.oquvchi_id)}</span><span class="font-medium">${money(p.tolangan_summa)}</span></div>`).join('') || '<p class="text-gray-500 text-sm">To\'lovlar yo\'q</p>'}
+          </div>
+        </div>
+
+        <div class="bg-base-100 rounded-xl p-4 shadow-sm" style="margin-top:16px">
+          <div class="flex justify-between items-center mb-3"><h3 class="font-bold">So'nggi bildirishnomalar</h3><button onclick="showPage('notifications')" class="btn btn-sm btn-ghost">Barchasi (${notifications.filter(n => !n.oqilgan).length})</button></div>
+          ${notifications.slice(0, 4).map(n => `<div class="flex justify-between border-b py-2 text-sm"><span>${n.msg}</span><span class="text-xs text-gray-500">${n.vaqti}</span></div>`).join('') || '<p class="text-gray-500 text-sm">Bildirishnomalar yo\'q</p>'}
+        </div>
+      `;
+
+      makeChart('attendanceChart', {
+        type: 'doughnut',
+        data: {
+          labels: ['Keldi', 'Kechikdi', 'Kelmadi'],
+          datasets: [{ data: [statusCounts.keldi, statusCounts.kechikdi, statusCounts.kelmadi], backgroundColor: ['#16A34A', '#F59E0B', '#EF4444'] }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+
+      makeChart('paymentChart', {
+        type: 'doughnut',
+        data: {
+          labels: ["To'langan", 'Qisman', 'Qarzdor'],
+          datasets: [{ data: [payCounts.tolangan, payCounts.qisman_tolangan, payCounts.qarzdor], backgroundColor: ['#16A34A', '#F59E0B', '#EF4444'] }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
+
+    // ============================================
+    // TEACHER DASHBOARD
+    // ============================================
+    function renderTeacherDashboard() {
+      const students = JSON.parse(localStorage.getItem('students') || '[]');
+      const groups = teacherGroups();
+      const groupNames = groups.map(g => g.nomi);
+      const myStudents = students.filter(s => groupNames.includes(s.guruh));
+      const schedule = JSON.parse(localStorage.getItem('schedule') || '[]').filter(s => s.oqituvchi === `${currentUser.ism} ${currentUser.familya}` || groupNames.includes(s.guruh));
+      const homework = JSON.parse(localStorage.getItem('homework') || '[]').filter(h => groupNames.includes(h.guruh));
+      const attendance = JSON.parse(localStorage.getItem('attendance') || '[]').filter(a => groupNames.includes(a.guruh));
+      const notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+
+      const statusCounts = { keldi: 0, kechikdi: 0, kelmadi: 0 };
+      attendance.forEach(a => { statusCounts[attStatus(a)] = (statusCounts[attStatus(a)] || 0) + 1; });
+
+      document.getElementById('contentArea').innerHTML = `
+        ${pageHeader(`Salom, ${currentUser.ism}!`, 'Bugungi ish rejangiz')}
+        <div class="grid grid-cols-1 md:grid-cols-3 grid-cols-4" style="gap:16px">
+          ${statCard('Guruhlarim', groups.length + ' ta', 'fa-users', 'bg-green-100 text-green-600')}
+          ${statCard("O'quvchilarim", myStudents.length + ' ta', 'fa-user-graduate', 'bg-blue-100 text-blue-600')}
+          ${statCard('Uyga vazifalar', homework.length + ' ta', 'fa-tasks', 'bg-purple-100 text-purple-600')}
+          ${statCard('Davomat yozuvlari', attendance.length + ' ta', 'fa-clipboard-check', 'bg-yellow-100 text-yellow-600')}
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2" style="gap:16px;margin-top:16px">
+          <div class="bg-base-100 rounded-xl p-4 shadow-sm">
+            <h3 class="font-bold mb-3">Guruhlarim davomati</h3>
+            <div class="chart-container"><canvas id="teacherAttChart"></canvas></div>
+          </div>
+          <div class="bg-base-100 rounded-xl p-4 shadow-sm">
+            <div class="flex justify-between items-center mb-3"><h3 class="font-bold">Dars jadvalim</h3><button onclick="showPage('schedule')" class="btn btn-sm btn-ghost">Jadval</button></div>
+            ${schedule.length ? schedule.slice(0, 5).map(s => `<div class="flex justify-between items-center border-b py-2 text-sm"><div><div class="font-medium">${s.guruh} — ${s.dars_mavzusi}</div><div class="text-xs text-gray-500">${formatDate(s.sana)} · ${s.xona}</div></div><span class="badge badge-success">${s.boshlanish}</span></div>`).join('') : '<p class="text-gray-500 text-sm">Darslar yo\'q</p>'}
+          </div>
+        </div>
+
+        <div class="bg-base-100 rounded-xl p-4 shadow-sm" style="margin-top:16px">
+          <div class="flex justify-between items-center mb-3"><h3 class="font-bold">Bildirishnomalar</h3><button onclick="showPage('notifications')" class="btn btn-sm btn-ghost">Barchasi (${notifications.filter(n => !n.oqilgan).length})</button></div>
+          ${notifications.slice(0, 4).map(n => `<div class="flex justify-between border-b py-2 text-sm"><span>${n.msg}</span><span class="text-xs text-gray-500">${n.vaqti}</span></div>`).join('') || '<p class="text-gray-500 text-sm">Bildirishnomalar yo\'q</p>'}
+        </div>
+      `;
+
+      makeChart('teacherAttChart', {
+        type: 'bar',
+        data: {
+          labels: ['Keldi', 'Kechikdi', 'Kelmadi'],
+          datasets: [{ label: 'Yozuvlar', data: [statusCounts.keldi, statusCounts.kechikdi, statusCounts.kelmadi], backgroundColor: ['#16A34A', '#F59E0B', '#EF4444'] }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
+      });
+    }
+
+    function renderMyGroupsPage() {
+      const groups = teacherGroups();
+      const students = JSON.parse(localStorage.getItem('students') || '[]');
+      document.getElementById('contentArea').innerHTML = `
+        ${pageHeader('Mening guruhlarim')}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3" style="gap:16px">
+          ${groups.map(g => {
+            const count = students.filter(s => s.guruh === g.nomi).length;
+            return `<div class="bg-base-100 rounded-xl p-4 shadow-sm">
+              <div class="flex justify-between items-start mb-2"><h3 class="text-lg font-bold">${g.nomi}</h3><span class="badge badge-success">${g.kurs}-kurs</span></div>
+              <div class="space-y-1 text-sm text-gray-600">
+                <p><i class="fas fa-clock w-4"></i> ${g.dars_kunlari.join(', ')} · ${g.dars_boshlanish}-${g.dars_tugash}</p>
+                <p><i class="fas fa-door-open w-4"></i> ${g.xona}</p>
+                <p><i class="fas fa-user-graduate w-4"></i> ${count} o'quvchi</p>
+              </div>
+              <div class="flex gap-2 mt-3"><button onclick="showPage('attendance')" class="btn btn-sm btn-outline">Davomat</button><button onclick="showPage('homework')" class="btn btn-sm btn-outline">Vazifa</button></div>
+            </div>`;
+          }).join('') || '<p class="text-gray-500">Guruhlar topilmadi</p>'}
+        </div>`;
+    }
+
+    function renderReportsPage() {
+      const groups = teacherGroups();
+      const students = JSON.parse(localStorage.getItem('students') || '[]');
+      const attendance = JSON.parse(localStorage.getItem('attendance') || '[]');
+      const homework = JSON.parse(localStorage.getItem('homework') || '[]');
+      const payments = JSON.parse(localStorage.getItem('payments') || '[]');
+      const groupNames = groups.map(g => g.nomi);
+      const myStudents = students.filter(s => groupNames.includes(s.guruh));
+      const myPayments = payments.filter(p => myStudents.some(s => s.id === p.oquvchi_id));
+      const income = myPayments.reduce((sum, p) => sum + Number(p.tolangan_summa || 0), 0);
+
+      document.getElementById('contentArea').innerHTML = `
+        ${pageHeader('Hisobotlar', 'Guruhlar bo\'yicha umumiy ko\'rsatkichlar')}
+        <div class="grid grid-cols-1 md:grid-cols-3" style="gap:16px">
+          ${statCard('O\'quvchilar', myStudents.length + ' ta', 'fa-user-graduate', 'bg-green-100 text-green-600')}
+          ${statCard('Davomat yozuvlari', attendance.filter(a => groupNames.includes(a.guruh)).length + ' ta', 'fa-clipboard-check', 'bg-blue-100 text-blue-600')}
+          ${statCard('Uyga vazifalar', homework.filter(h => groupNames.includes(h.guruh)).length + ' ta', 'fa-tasks', 'bg-purple-100 text-purple-600')}
+          ${statCard('To\'lov tushumi', money(income), 'fa-money-bill-wave', 'bg-yellow-100 text-yellow-600')}
+        </div>
+        <div class="bg-base-100 rounded-xl p-4 shadow-sm" style="margin-top:16px">
+          <h3 class="font-bold mb-3">Guruhlar kesimida</h3>
+          <div class="overflow-x-auto"><table class="table w-full">
+            <thead><tr><th class="text-left">Guruh</th><th class="text-left">O'quvchilar</th><th class="text-left">Davomat yozuvlari</th><th class="text-left">Keldi</th><th class="text-left">Kelmadi</th></tr></thead>
+            <tbody>${groups.map(g => {
+              const gs = students.filter(s => s.guruh === g.nomi);
+              const ga = attendance.filter(a => a.guruh === g.nomi);
+              return `<tr><td>${g.nomi}</td><td>${gs.length}</td><td>${ga.length}</td><td>${ga.filter(a => attStatus(a) === 'keldi').length}</td><td>${ga.filter(a => attStatus(a) === 'kelmadi').length}</td></tr>`;
+            }).join('')}</tbody>
+          </table></div>
+        </div>`;
+    }
+
+    // ============================================
+    // COURSES
+    // ============================================
+    function renderCoursesPage() {
+      const courses = JSON.parse(localStorage.getItem('courses') || '[]');
+      document.getElementById('contentArea').innerHTML = `
+        ${pageHeader('Kurslar')}
+        <div class="bg-base-100 rounded-xl p-4 shadow-sm mb-4"><button onclick="openCourseModal()" class="btn btn-primary"><i class="fas fa-plus"></i> Yangi kurs</button></div>
+        <div class="overflow-x-auto"><table class="table w-full">
+          <thead><tr><th class="text-left">#</th><th class="text-left">Nomi</th><th class="text-left">Narxi</th><th class="text-left">Davomiyligi</th><th class="text-left">Amal</th></tr></thead>
+          <tbody>${courses.map(c => `<tr><td>${c.id}</td><td>${c.nomi}</td><td>${money(c.narx)}</td><td>${c.davomiyligi}</td><td class="flex gap-2"><button onclick="openCourseModal(${c.id})" class="btn btn-sm btn-outline">Tahrirlash</button><button onclick="deleteCourse(${c.id})" class="btn btn-sm btn-danger">O'chirish</button></td></tr>`).join('')}</tbody>
+        </table></div>`;
+    }
+
+    function openCourseModal(courseId = null) {
+      const courses = JSON.parse(localStorage.getItem('courses') || '[]');
+      const course = courseId ? courses.find(c => c.id === courseId) : null;
+      document.getElementById('modalContainer').innerHTML = `
+        <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+          <div class="card w-full max-w-md bg-base-100 shadow-2xl">
+            <div class="card-header"><h3 class="card-title">${courseId ? 'Kursni tahrirlash' : 'Yangi kurs'}</h3></div>
+            <div class="card-body">
+              <div class="form-control"><label class="label"><span class="label-text">Nomi</span></label><input id="courseName" class="input input-bordered" value="${course ? course.nomi : ''}"></div>
+              <div class="form-control"><label class="label"><span class="label-text">Narxi (so'm)</span></label><input id="coursePrice" type="number" class="input input-bordered" value="${course ? course.narx : 500000}"></div>
+              <div class="form-control"><label class="label"><span class="label-text">Davomiyligi</span></label><input id="courseDuration" class="input input-bordered" value="${course ? course.davomiyligi : '3 oy'}"></div>
+            </div>
+            <div class="card-footer"><button onclick="closeModal()" class="btn btn-outline">Bekor qilish</button><button onclick="saveCourse(${courseId || 0})" class="btn btn-primary">Saqlash</button></div>
+          </div>
+        </div>`;
+    }
+
+    function saveCourse(courseId) {
+      const nomi = document.getElementById('courseName').value.trim();
+      const narx = Number(document.getElementById('coursePrice').value) || 0;
+      const davomiyligi = document.getElementById('courseDuration').value.trim();
+      if (!nomi) { showAlert('Kurs nomini kiriting!', 'error'); return; }
+      let courses = JSON.parse(localStorage.getItem('courses') || '[]');
+      if (courseId) {
+        courses = courses.map(c => c.id === courseId ? { ...c, nomi, narx, davomiyligi } : c);
+      } else {
+        courses.push({ id: Date.now(), nomi, narx, davomiyligi });
+      }
+      localStorage.setItem('courses', JSON.stringify(courses));
+      closeModal();
+      if (currentPage === 'settings') renderSettingsPage(); else renderCoursesPage();
+      showAlert('Kurs saqlandi!');
+    }
+
+    function deleteCourse(courseId) {
+      if (!confirm('Kursni o\'chirmoqchimisiz?')) return;
+      let courses = JSON.parse(localStorage.getItem('courses') || '[]');
+      courses = courses.filter(c => c.id !== courseId);
+      localStorage.setItem('courses', JSON.stringify(courses));
+      if (currentPage === 'settings') renderSettingsPage(); else renderCoursesPage();
+      showAlert('Kurs o\'chirildi!');
+    }
+
+    function closeModal() { document.getElementById('modalContainer').innerHTML = ''; }
+
+    // ============================================
+    // ATTENDANCE
+    // ============================================
+    const attendanceState = { sana: todayISO(), guruh: '' };
+
+    function setAttendanceState(key, value) {
+      attendanceState[key] = value;
+      renderAttendancePage();
+    }
+
+    function renderAttendancePage() {
+      const groups = teacherGroups();
+      const students = JSON.parse(localStorage.getItem('students') || '[]');
+      const attendance = JSON.parse(localStorage.getItem('attendance') || '[]');
+      if (!attendanceState.guruh && groups.length) attendanceState.guruh = groups[0].nomi;
+
+      const group = groups.find(g => g.nomi === attendanceState.guruh);
+      const groupStudents = students.filter(s => s.guruh === attendanceState.guruh && s.holati !== 'tugatgan');
+      const dayRecords = attendance.filter(a => a.sana === attendanceState.sana && a.guruh === attendanceState.guruh);
+
+      const statusOf = (studentId) => {
+        const rec = dayRecords.find(a => a.student_id === studentId || a.oquvchi_id === studentId);
+        return rec ? attStatus(rec) : '';
+      };
+
+      document.getElementById('contentArea').innerHTML = `
+        ${pageHeader('Davomat', 'Darsga kelishni belgilang')}
+        <div class="bg-base-100 rounded-xl p-4 shadow-sm mb-4">
+          <div class="flex gap-2 items-center flex-wrap">
+            <input type="date" class="input input-bordered w-48" value="${attendanceState.sana}" onchange="setAttendanceState('sana', this.value)">
+            <select class="select select-bordered w-56" onchange="setAttendanceState('guruh', this.value)">
+              ${groups.map(g => `<option value="${g.nomi}" ${attendanceState.guruh === g.nomi ? 'selected' : ''}>${g.nomi}</option>`).join('')}
+            </select>
+            <button onclick="markAllAttendance('keldi')" class="btn btn-sm btn-outline">Barchasi keldi</button>
+            <button onclick="markAllAttendance('kelmadi')" class="btn btn-sm btn-outline">Barchasi kelmadi</button>
+          </div>
+        </div>
+
+        <div class="bg-base-100 rounded-xl p-4 shadow-sm">
+          <h3 class="font-bold mb-3">${attendanceState.guruh} — ${formatDate(attendanceState.sana)} ${group ? `(${group.dars_boshlanish}-${group.dars_tugash})` : ''}</h3>
+          <div class="overflow-x-auto"><table class="table w-full">
+            <thead><tr><th class="text-left">O'quvchi</th><th class="text-left">Telefon</th><th class="text-left">Holat</th></tr></thead>
+            <tbody>${groupStudents.map(s => {
+              const st = statusOf(s.id);
+              return `<tr><td>${s.ism} ${s.familya}</td><td>${s.telefon}</td><td>
+                <div class="flex gap-1">
+                  <button onclick="saveAttendance(${s.id}, 'keldi')" class="btn btn-xs ${st === 'keldi' ? 'btn-primary' : 'btn-outline'}">Keldi</button>
+                  <button onclick="saveAttendance(${s.id}, 'kechikdi')" class="btn btn-xs ${st === 'kechikdi' ? 'btn-warning' : 'btn-outline'}">Kechikdi</button>
+                  <button onclick="saveAttendance(${s.id}, 'kelmadi')" class="btn btn-xs ${st === 'kelmadi' ? 'btn-danger' : 'btn-outline'}">Kelmadi</button>
+                </div>
+              </td></tr>`;
+            }).join('') || '<tr><td colspan="3" class="text-gray-500">O\'quvchilar yo\'q</td></tr>'}</tbody>
+          </table></div>
+        </div>`;
+    }
+
+    function saveAttendance(studentId, status) {
+      const students = JSON.parse(localStorage.getItem('students') || '[]');
+      const student = students.find(s => s.id === studentId);
+      if (!student) return;
+      let attendance = JSON.parse(localStorage.getItem('attendance') || '[]');
+      const now = new Date();
+      const vaqt = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const existing = attendance.find(a => (a.student_id === studentId || a.oquvchi_id === studentId) && a.sana === attendanceState.sana && a.guruh === student.guruh);
+      const keldi = status === 'keldi' || status === 'kechikdi';
+      if (existing) {
+        existing.holati = status; existing.keldi = keldi; existing.kechikdi = status === 'kechikdi'; existing.kelmagan = status === 'kelmadi'; existing.kelgan_vaqt = keldi ? vaqt : '';
+      } else {
+        attendance.push({ student_id: studentId, guruh: student.guruh, kurs: student.kurs, sana: attendanceState.sana, dars_mavzusi: student.guruh, holati: status, keldi, kechikdi: status === 'kechikdi', kelmagan: status === 'kelmadi', kelgan_vaqt: keldi ? vaqt : '' });
+      }
+      localStorage.setItem('attendance', JSON.stringify(attendance));
+      if (status === 'kelmadi') addNotification(`${student.ism} ${student.familya} darsga kelmadi (${attendanceState.sana})`, 'kelmadi');
+      renderAttendancePage();
+    }
+
+    function markAllAttendance(status) {
+      const students = JSON.parse(localStorage.getItem('students') || '[]').filter(s => s.guruh === attendanceState.guruh && s.holati !== 'tugatgan');
+      let attendance = JSON.parse(localStorage.getItem('attendance') || '[]');
+      const now = new Date();
+      const vaqt = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      students.forEach(student => {
+        const existing = attendance.find(a => (a.student_id === student.id || a.oquvchi_id === student.id) && a.sana === attendanceState.sana && a.guruh === student.guruh);
+        const keldi = status === 'keldi';
+        if (existing) {
+          existing.holati = status; existing.keldi = keldi; existing.kechikdi = false; existing.kelmagan = !keldi; existing.kelgan_vaqt = keldi ? vaqt : '';
+        } else {
+          attendance.push({ student_id: student.id, guruh: student.guruh, kurs: student.kurs, sana: attendanceState.sana, dars_mavzusi: student.guruh, holati: status, keldi, kechikdi: false, kelmagan: !keldi, kelgan_vaqt: keldi ? vaqt : '' });
+        }
+      });
+      localStorage.setItem('attendance', JSON.stringify(attendance));
+      renderAttendancePage();
+      showAlert(status === 'keldi' ? 'Barchasi keldi deb belgilandi!' : 'Barchasi kelmadi deb belgilandi!');
+    }
+
+    // ============================================
+    // CHECK-IN / CHECK-OUT
+    // ============================================
+    function renderCheckinPage() {
+      const students = JSON.parse(localStorage.getItem('students') || '[]').filter(s => s.holati === 'faol');
+      const checkins = JSON.parse(localStorage.getItem('checkin') || '[]');
+      const today = todayISO();
+      const todayCheckins = checkins.filter(c => c.sana === today);
+
+      document.getElementById('contentArea').innerHTML = `
+        ${pageHeader('Kirish / Chiqish', 'O\'quvchilarning kelish va ketish vaqtini qayd etish')}
+        <div class="bg-base-100 rounded-xl p-4 shadow-sm mb-4">
+          <div class="flex gap-2 items-end flex-wrap">
+            <div class="flex-1" style="min-width:240px">
+              <label class="label"><span class="label-text">O'quvchi</span></label>
+              <select id="checkinStudent" class="select select-bordered w-full">
+                ${students.map(s => `<option value="${s.id}">${s.ism} ${s.familya} — ${s.guruh}</option>`).join('')}
+              </select>
+            </div>
+            <button onclick="doCheckin('in')" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> Kirish</button>
+            <button onclick="doCheckin('out')" class="btn btn-danger"><i class="fas fa-sign-out-alt"></i> Chiqish</button>
+          </div>
+        </div>
+        <div class="bg-base-100 rounded-xl p-4 shadow-sm">
+          <h3 class="font-bold mb-3">Bugungi qaydlar (${today})</h3>
+          <div class="overflow-x-auto"><table class="table w-full">
+            <thead><tr><th class="text-left">O'quvchi</th><th class="text-left">Kirish</th><th class="text-left">Chiqish</th><th class="text-left">Holat</th></tr></thead>
+            <tbody>${todayCheckins.map(c => `<tr><td>${studentName(c.student_id)}</td><td>${c.kirish_vaqti || '-'}</td><td>${c.chiqish_vaqti || '-'}</td><td><span class="badge ${c.chiqish_vaqti ? 'badge-success' : 'badge-warning'}">${c.chiqish_vaqti ? 'Chiqdi' : 'Ichkarida'}</span></td></tr>`).join('') || '<tr><td colspan="4" class="text-gray-500">Qaydlar yo\'q</td></tr>'}</tbody>
+          </table></div>
+        </div>`;
+    }
+
+    function doCheckin(type) {
+      const studentId = Number(document.getElementById('checkinStudent').value);
+      if (!studentId) { showAlert('O\'quvchini tanlang!', 'error'); return; }
+      const now = new Date();
+      const vaqt = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      let checkins = JSON.parse(localStorage.getItem('checkin') || '[]');
+      const rec = checkins.find(c => c.student_id === studentId && c.sana === todayISO());
+      if (type === 'in') {
+        if (rec && rec.kirish_vaqti) { showAlert('Bu o\'quvchi bugun allaqachon kirgan!', 'error'); return; }
+        if (rec) { rec.kirish_vaqti = vaqt; } else { checkins.push({ id: Date.now(), student_id: studentId, sana: todayISO(), kirish_vaqti: vaqt, chiqish_vaqti: '' }); }
+        showAlert(`Kirish qayd etildi: ${vaqt}`);
+      } else {
+        if (!rec || !rec.kirish_vaqti) { showAlert('Avval kirishni qayd eting!', 'error'); return; }
+        rec.chiqish_vaqti = vaqt;
+        showAlert(`Chiqish qayd etildi: ${vaqt}`);
+      }
+      localStorage.setItem('checkin', JSON.stringify(checkins));
+      renderCheckinPage();
+    }
+
+    // ============================================
+    // SCHEDULE
+    // ============================================
+    function renderSchedulePage() {
+      const schedule = JSON.parse(localStorage.getItem('schedule') || '[]');
+      const groups = teacherGroups();
+      const groupNames = groups.map(g => g.nomi);
+      const visible = schedule.filter(s => groupNames.includes(s.guruh)).sort((a, b) => (a.sana + a.boshlanish).localeCompare(b.sana + b.boshlanish));
+
+      document.getElementById('contentArea').innerHTML = `
+        ${pageHeader('Dars jadvali')}
+        <div class="bg-base-100 rounded-xl p-4 shadow-sm mb-4"><button onclick="openScheduleModal()" class="btn btn-primary"><i class="fas fa-plus"></i> Dars qo'shish</button></div>
+        <div class="overflow-x-auto"><table class="table w-full">
+          <thead><tr><th class="text-left">Sana</th><th class="text-left">Guruh</th><th class="text-left">Mavzu</th><th class="text-left">O'qituvchi</th><th class="text-left">Vaqt</th><th class="text-left">Xona</th><th class="text-left">Amal</th></tr></thead>
+          <tbody>${visible.map(s => `<tr><td>${formatDate(s.sana)}</td><td>${s.guruh}</td><td>${s.dars_mavzusi}</td><td>${s.oqituvchi}</td><td>${s.boshlanish} - ${s.tugash}</td><td>${s.xona}</td><td class="flex gap-2"><button onclick="openScheduleModal(${s.id})" class="btn btn-sm btn-outline">Tahrirlash</button><button onclick="deleteSchedule(${s.id})" class="btn btn-sm btn-danger">O'chirish</button></td></tr>`).join('') || '<tr><td colspan="7" class="text-gray-500">Darslar yo\'q</td></tr>'}</tbody>
+        </table></div>`;
+    }
+
+    function openScheduleModal(scheduleId = null) {
+      const schedule = JSON.parse(localStorage.getItem('schedule') || '[]');
+      const item = scheduleId ? schedule.find(s => s.id === scheduleId) : null;
+      const groups = teacherGroups();
+      const teachers = JSON.parse(localStorage.getItem('teachers') || '[]');
+      const rooms = JSON.parse(localStorage.getItem('rooms') || '[]');
+      const subjects = JSON.parse(localStorage.getItem('courses') || '[]');
+
+      document.getElementById('modalContainer').innerHTML = `
+        <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+          <div class="card w-full max-w-md bg-base-100 shadow-2xl">
+            <div class="card-header"><h3 class="card-title">${scheduleId ? 'Darsni tahrirlash' : 'Yangi dars'}</h3></div>
+            <div class="card-body">
+              <div class="form-control"><label class="label"><span class="label-text">Guruh</span></label><select id="schGroup" class="select select-bordered w-full">${groups.map(g => `<option value="${g.nomi}" ${item && item.guruh === g.nomi ? 'selected' : ''}>${g.nomi}</option>`).join('')}</select></div>
+              <div class="form-control"><label class="label"><span class="label-text">Fan / mavzu</span></label><input id="schSubject" class="input input-bordered" value="${item ? item.dars_mavzusi : ''}" placeholder="Matematika"></div>
+              <div class="form-control"><label class="label"><span class="label-text">O'qituvchi</span></label><select id="schTeacher" class="select select-bordered w-full">${teachers.map(t => `<option value="${t.ism} ${t.familya}" ${item && item.oqituvchi === `${t.ism} ${t.familya}` ? 'selected' : ''}>${t.ism} ${t.familya}</option>`).join('')}</select></div>
+              <div class="form-control"><label class="label"><span class="label-text">Sana</span></label><input id="schDate" type="date" class="input input-bordered" value="${item ? item.sana : todayISO()}"></div>
+              <div class="flex gap-2"><div class="form-control flex-1"><label class="label"><span class="label-text">Boshlanish</span></label><input id="schStart" type="time" class="input input-bordered" value="${item ? item.boshlanish : '09:00'}"></div><div class="form-control flex-1"><label class="label"><span class="label-text">Tugash</span></label><input id="schEnd" type="time" class="input input-bordered" value="${item ? item.tugash : '11:00'}"></div></div>
+              <div class="form-control"><label class="label"><span class="label-text">Xona</span></label><select id="schRoom" class="select select-bordered w-full">${rooms.map(r => `<option value="${r}" ${item && item.xona === r ? 'selected' : ''}>${r}</option>`).join('')}</select></div>
+            </div>
+            <div class="card-footer"><button onclick="closeModal()" class="btn btn-outline">Bekor qilish</button><button onclick="saveSchedule(${scheduleId || 0})" class="btn btn-primary">Saqlash</button></div>
+          </div>
+        </div>`;
+    }
+
+    function saveSchedule(scheduleId) {
+      const guruh = document.getElementById('schGroup').value;
+      const dars_mavzusi = document.getElementById('schSubject').value.trim();
+      const oqituvchi = document.getElementById('schTeacher').value;
+      const sana = document.getElementById('schDate').value;
+      const boshlanish = document.getElementById('schStart').value;
+      const tugash = document.getElementById('schEnd').value;
+      const xona = document.getElementById('schRoom').value;
+
+      if (!dars_mavzusi || !sana || !boshlanish || !tugash) { showAlert('Barcha maydonlarni to\'ldiring!', 'error'); return; }
+      if (tugash <= boshlanish) { showAlert('Tugash vaqti boshlanishdan keyin bo\'lishi kerak!', 'error'); return; }
+
+      let schedule = JSON.parse(localStorage.getItem('schedule') || '[]');
+      const conflict = schedule.find(s => s.id !== scheduleId && s.sana === sana && (s.oqituvchi === oqituvchi || s.xona === xona) && s.boshlanish < tugash && boshlanish < s.tugash);
+      if (conflict) { showAlert(`Konflikt: ${conflict.guruh} darsi shu vaqtda (${conflict.boshlanish}-${conflict.tugash}) mavjud!`, 'error'); return; }
+
+      if (scheduleId) {
+        schedule = schedule.map(s => s.id === scheduleId ? { ...s, guruh, dars_mavzusi, oqituvchi, sana, boshlanish, tugash, xona } : s);
+      } else {
+        const group = JSON.parse(localStorage.getItem('groups') || '[]').find(g => g.nomi === guruh);
+        schedule.push({ id: Date.now(), guruh, kurs: group ? group.kurs : 1, dars_mavzusi, oqituvchi, sana, boshlanish, tugash, xona });
+        addNotification(`Yangi dars qo'shildi: ${guruh} — ${dars_mavzusi}`, 'jadval');
+      }
+      localStorage.setItem('schedule', JSON.stringify(schedule));
+      closeModal();
+      renderSchedulePage();
+      showAlert('Dars jadvali saqlandi!');
+    }
+
+    function deleteSchedule(scheduleId) {
+      if (!confirm('Darsni o\'chirmoqchimisiz?')) return;
+      let schedule = JSON.parse(localStorage.getItem('schedule') || '[]');
+      schedule = schedule.filter(s => s.id !== scheduleId);
+      localStorage.setItem('schedule', JSON.stringify(schedule));
+      renderSchedulePage();
+      showAlert('Dars o\'chirildi!');
+    }
+
+    // ============================================
+    // HOMEWORK
+    // ============================================
+    function renderHomeworkPage() {
+      const homework = JSON.parse(localStorage.getItem('homework') || '[]');
+      const groups = teacherGroups();
+      const groupNames = groups.map(g => g.nomi);
+      const visible = homework.filter(h => groupNames.includes(h.guruh));
+      const statusText = { topshirilgan: 'Topshirilgan', topshirilmoqda: 'Topshirilmoqda', topshirilmagan: 'Topshirilmagan' };
+
+      document.getElementById('contentArea').innerHTML = `
+        ${pageHeader('Uyga vazifalar')}
+        <div class="bg-base-100 rounded-xl p-4 shadow-sm mb-4"><button onclick="openHomeworkModal()" class="btn btn-primary"><i class="fas fa-plus"></i> Vazifa qo'shish</button></div>
+        <div class="overflow-x-auto"><table class="table w-full">
+          <thead><tr><th class="text-left">Vazifa</th><th class="text-left">Fan</th><th class="text-left">Guruh</th><th class="text-left">Berilgan</th><th class="text-left">Muddat</th><th class="text-left">Ball</th><th class="text-left">Holat</th><th class="text-left">Amal</th></tr></thead>
+          <tbody>${visible.map(h => `<tr><td>${h.nomi}</td><td>${h.fan}</td><td>${h.guruh}</td><td>${formatDate(h.berilgan_sana)}</td><td>${formatDate(h.deadline)}</td><td>${h.joriy_ball !== null && h.joriy_ball !== undefined ? h.joriy_ball : '-'} / ${h.max_ball}</td><td><span class="badge ${h.status === 'topshirilgan' ? 'badge-success' : h.status === 'topshirilmoqda' ? 'badge-warning' : 'badge-error'}">${statusText[h.status] || h.status}</span></td><td class="flex gap-2"><button onclick="openHomeworkModal(${h.id})" class="btn btn-sm btn-outline">Tahrirlash</button><button onclick="deleteHomework(${h.id})" class="btn btn-sm btn-danger">O'chirish</button></td></tr>`).join('') || '<tr><td colspan="8" class="text-gray-500">Vazifalar yo\'q</td></tr>'}</tbody>
+        </table></div>`;
+    }
+
+    function openHomeworkModal(homeworkId = null) {
+      const homework = JSON.parse(localStorage.getItem('homework') || '[]');
+      const item = homeworkId ? homework.find(h => h.id === homeworkId) : null;
+      const groups = teacherGroups();
+      const courses = JSON.parse(localStorage.getItem('courses') || '[]');
+
+      document.getElementById('modalContainer').innerHTML = `
+        <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+          <div class="card w-full max-w-md bg-base-100 shadow-2xl">
+            <div class="card-header"><h3 class="card-title">${homeworkId ? 'Vazifani tahrirlash' : 'Yangi uyga vazifa'}</h3></div>
+            <div class="card-body">
+              <div class="form-control"><label class="label"><span class="label-text">Vazifa nomi</span></label><input id="hwName" class="input input-bordered" value="${item ? item.nomi : ''}"></div>
+              <div class="form-control"><label class="label"><span class="label-text">Fan</span></label><select id="hwSubject" class="select select-bordered w-full">${courses.map(c => `<option value="${c.nomi}" ${item && item.fan === c.nomi ? 'selected' : ''}>${c.nomi}</option>`).join('')}</select></div>
+              <div class="form-control"><label class="label"><span class="label-text">Guruh</span></label><select id="hwGroup" class="select select-bordered w-full">${groups.map(g => `<option value="${g.nomi}" ${item && item.guruh === g.nomi ? 'selected' : ''}>${g.nomi}</option>`).join('')}</select></div>
+              <div class="form-control"><label class="label"><span class="label-text">Berilgan sana</span></label><input id="hwGiven" type="date" class="input input-bordered" value="${item ? item.berilgan_sana : todayISO()}"></div>
+              <div class="form-control"><label class="label"><span class="label-text">Muddat</span></label><input id="hwDeadline" type="date" class="input input-bordered" value="${item ? item.deadline : todayISO()}"></div>
+              <div class="form-control"><label class="label"><span class="label-text">Maksimal ball</span></label><input id="hwMax" type="number" class="input input-bordered" value="${item ? item.max_ball : 100}"></div>
+              <div class="form-control"><label class="label"><span class="label-text">Holat</span></label><select id="hwStatus" class="select select-bordered w-full"><option value="topshirilmoqda" ${item && item.status === 'topshirilmoqda' ? 'selected' : ''}>Topshirilmoqda</option><option value="topshirilgan" ${item && item.status === 'topshirilgan' ? 'selected' : ''}>Topshirilgan</option><option value="topshirilmagan" ${item && item.status === 'topshirilmagan' ? 'selected' : ''}>Topshirilmagan</option></select></div>
+              <div class="form-control"><label class="label"><span class="label-text">Joriy ball</span></label><input id="hwScore" type="number" class="input input-bordered" value="${item && item.joriy_ball !== null ? item.joriy_ball : ''}"></div>
+              <div class="form-control"><label class="label"><span class="label-text">Izoh</span></label><textarea id="hwNote" class="textarea textarea-bordered">${item ? (item.izoh || '') : ''}</textarea></div>
+            </div>
+            <div class="card-footer"><button onclick="closeModal()" class="btn btn-outline">Bekor qilish</button><button onclick="saveHomework(${homeworkId || 0})" class="btn btn-primary">Saqlash</button></div>
+          </div>
+        </div>`;
+    }
+
+    function saveHomework(homeworkId) {
+      const nomi = document.getElementById('hwName').value.trim();
+      const fan = document.getElementById('hwSubject').value;
+      const guruh = document.getElementById('hwGroup').value;
+      const berilgan_sana = document.getElementById('hwGiven').value;
+      const deadline = document.getElementById('hwDeadline').value;
+      const max_ball = Number(document.getElementById('hwMax').value) || 100;
+      const status = document.getElementById('hwStatus').value;
+      const scoreRaw = document.getElementById('hwScore').value;
+      const joriy_ball = scoreRaw === '' ? null : Number(scoreRaw);
+      const izoh = document.getElementById('hwNote').value.trim();
+
+      if (!nomi || !guruh || !deadline) { showAlert('Barcha maydonlarni to\'ldiring!', 'error'); return; }
+      if (joriy_ball !== null && (joriy_ball < 0 || joriy_ball > max_ball)) { showAlert('Ball 0 va maksimal ball orasida bo\'lishi kerak!', 'error'); return; }
+
+      let homework = JSON.parse(localStorage.getItem('homework') || '[]');
+      if (homeworkId) {
+        homework = homework.map(h => h.id === homeworkId ? { ...h, nomi, fan, guruh, berilgan_sana, deadline, max_ball, status, joriy_ball, izoh } : h);
+      } else {
+        homework.push({ id: Date.now(), nomi, fan, guruh, berilgan_sana, deadline, max_ball, status, joriy_ball, izoh });
+        addNotification(`Yangi uyga vazifa: ${nomi} (${guruh})`, 'yangi_hw');
+      }
+      localStorage.setItem('homework', JSON.stringify(homework));
+      closeModal();
+      renderHomeworkPage();
+      showAlert('Uyga vazifa saqlandi!');
+    }
+
+    function deleteHomework(homeworkId) {
+      if (!confirm('Vazifani o\'chirmoqchimisiz?')) return;
+      let homework = JSON.parse(localStorage.getItem('homework') || '[]');
+      homework = homework.filter(h => h.id !== homeworkId);
+      localStorage.setItem('homework', JSON.stringify(homework));
+      renderHomeworkPage();
+      showAlert('Vazifa o\'chirildi!');
+    }
+
+    // ============================================
+    // PAYMENTS
+    // ============================================
+    let paymentFilter = '';
+
+    function setPaymentFilter(value) { paymentFilter = value; renderPaymentsPage(); }
+
+    function renderPaymentsPage() {
+      const payments = JSON.parse(localStorage.getItem('payments') || '[]');
+      const students = JSON.parse(localStorage.getItem('students') || '[]');
+      const filtered = payments.filter(p => !paymentFilter || p.tolov_holati === paymentFilter);
+      const income = filtered.reduce((sum, p) => sum + Number(p.tolangan_summa || 0), 0);
+      const debt = filtered.reduce((sum, p) => sum + Number(p.qolgan_qarz || 0), 0);
+      const statusText = { tolangan: "To'langan", qisman_tolangan: 'Qisman', qarzdor: 'Qarzdor' };
+
+      document.getElementById('contentArea').innerHTML = `
+        ${pageHeader("To'lovlar")}
+        <div class="grid grid-cols-1 md:grid-cols-3" style="gap:16px;margin-bottom:16px">
+          ${statCard("Jami tushum", money(income), 'fa-money-bill-wave', 'bg-green-100 text-green-600')}
+          ${statCard('Umumiy qarz', money(debt), 'fa-exclamation-circle', 'bg-red-100 text-red-600')}
+          ${statCard("To'lovlar soni", filtered.length + ' ta', 'fa-receipt', 'bg-blue-100 text-blue-600')}
+        </div>
+        <div class="bg-base-100 rounded-xl p-4 shadow-sm mb-4">
+          <div class="flex gap-2 items-center flex-wrap">
+            <button onclick="openPaymentModal()" class="btn btn-primary"><i class="fas fa-plus"></i> To'lov qo'shish</button>
+            <select class="select select-bordered w-48" onchange="setPaymentFilter(this.value)">
+              <option value="">Barcha holatlar</option>
+              <option value="tolangan" ${paymentFilter === 'tolangan' ? 'selected' : ''}>To'langan</option>
+              <option value="qisman_tolangan" ${paymentFilter === 'qisman_tolangan' ? 'selected' : ''}>Qisman</option>
+              <option value="qarzdor" ${paymentFilter === 'qarzdor' ? 'selected' : ''}>Qarzdor</option>
+            </select>
+            <button onclick="exportPayments()" class="btn btn-outline btn-sm"><i class="fas fa-file-csv"></i> CSV yuklab olish</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto"><table class="table w-full">
+          <thead><tr><th class="text-left">O'quvchi</th><th class="text-left">Kurs narxi</th><th class="text-left">To'langan</th><th class="text-left">Qarz</th><th class="text-left">Sana</th><th class="text-left">Turi</th><th class="text-left">Holat</th><th class="text-left">Amal</th></tr></thead>
+          <tbody>${filtered.map(p => {
+            const student = students.find(s => s.id === p.oquvchi_id);
+            return `<tr><td>${student ? `${student.ism} ${student.familya}` : 'Noma\'lum'}</td><td>${money(p.oylik_kurs_narxi)}</td><td>${money(p.tolangan_summa)}</td><td>${money(p.qolgan_qarz)}</td><td>${formatDate(p.tolov_sana)}</td><td>${p.tolov_turi}</td><td><span class="badge ${p.tolov_holati === 'tolangan' ? 'badge-success' : p.tolov_holati === 'qisman_tolangan' ? 'badge-warning' : 'badge-error'}">${statusText[p.tolov_holati] || p.tolov_holati}</span></td><td class="flex gap-2"><button onclick="openPaymentModal(${p.id})" class="btn btn-sm btn-outline">Tahrirlash</button><button onclick="deletePayment(${p.id})" class="btn btn-sm btn-danger">O'chirish</button></td></tr>`;
+          }).join('') || '<tr><td colspan="8" class="text-gray-500">To\'lovlar yo\'q</td></tr>'}</tbody>
+        </table></div>`;
+    }
+
+    function openPaymentModal(paymentId = null) {
+      const payments = JSON.parse(localStorage.getItem('payments') || '[]');
+      const item = paymentId ? payments.find(p => p.id === paymentId) : null;
+      const students = JSON.parse(localStorage.getItem('students') || '[]');
+
+      document.getElementById('modalContainer').innerHTML = `
+        <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+          <div class="card w-full max-w-md bg-base-100 shadow-2xl">
+            <div class="card-header"><h3 class="card-title">${paymentId ? "To'lovni tahrirlash" : "Yangi to'lov"}</h3></div>
+            <div class="card-body">
+              <div class="form-control"><label class="label"><span class="label-text">O'quvchi</span></label><select id="payStudent" class="select select-bordered w-full" onchange="fillPaymentPrice()">${students.map(s => `<option value="${s.id}" data-price="${s.kurs * 100000 + 400000}" ${item && item.oquvchi_id === s.id ? 'selected' : ''}>${s.ism} ${s.familya} — ${s.guruh}</option>`).join('')}</select></div>
+              <div class="form-control"><label class="label"><span class="label-text">Kurs narxi</span></label><input id="payPrice" type="number" class="input input-bordered" value="${item ? item.oylik_kurs_narxi : 500000}"></div>
+              <div class="form-control"><label class="label"><span class="label-text">To'langan summa</span></label><input id="payPaid" type="number" class="input input-bordered" value="${item ? item.tolangan_summa : 0}"></div>
+              <div class="form-control"><label class="label"><span class="label-text">To'lov sanasi</span></label><input id="payDate" type="date" class="input input-bordered" value="${item ? item.tolov_sana : todayISO()}"></div>
+              <div class="form-control"><label class="label"><span class="label-text">To'lov turi</span></label><select id="payType" class="select select-bordered w-full">${['Naqd', 'Click', 'Payme', 'Uzum', 'Bank'].map(t => `<option value="${t}" ${item && item.tolov_turi === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
+            </div>
+            <div class="card-footer"><button onclick="closeModal()" class="btn btn-outline">Bekor qilish</button><button onclick="savePayment(${paymentId || 0})" class="btn btn-primary">Saqlash</button></div>
+          </div>
+        </div>`;
+    }
+
+    function fillPaymentPrice() {
+      const select = document.getElementById('payStudent');
+      const price = select.selectedOptions[0]?.dataset.price;
+      if (price) document.getElementById('payPrice').value = price;
+    }
+
+    function savePayment(paymentId) {
+      const oquvchi_id = Number(document.getElementById('payStudent').value);
+      const oylik_kurs_narxi = Number(document.getElementById('payPrice').value) || 0;
+      const tolangan_summa = Number(document.getElementById('payPaid').value) || 0;
+      const tolov_sana = document.getElementById('payDate').value;
+      const tolov_turi = document.getElementById('payType').value;
+
+      if (!oquvchi_id) { showAlert('O\'quvchini tanlang!', 'error'); return; }
+      if (tolangan_summa > oylik_kurs_narxi) { showAlert('To\'langan summa kurs narxidan katta bo\'lmasligi kerak!', 'error'); return; }
+
+      const qolgan_qarz = Math.max(0, oylik_kurs_narxi - tolangan_summa);
+      const tolov_holati = qolgan_qarz === 0 ? 'tolangan' : tolangan_summa === 0 ? 'qarzdor' : 'qisman_tolangan';
+
+      let payments = JSON.parse(localStorage.getItem('payments') || '[]');
+      if (paymentId) {
+        payments = payments.map(p => p.id === paymentId ? { ...p, oquvchi_id, oylik_kurs_narxi, tolangan_summa, qolgan_qarz, tolov_sana, tolov_turi, tolov_holati } : p);
+      } else {
+        payments.push({ id: Date.now(), oquvchi_id, oylik_kurs_narxi, tolangan_summa, qolgan_qarz, tolov_sana, tolov_turi, tolov_holati });
+      }
+
+      let students = JSON.parse(localStorage.getItem('students') || '[]');
+      students = students.map(s => s.id === oquvchi_id ? { ...s, tolov_holati } : s);
+      localStorage.setItem('students', JSON.stringify(students));
+      localStorage.setItem('payments', JSON.stringify(payments));
+
+      if (tolov_holati === 'qarzdor') addNotification(`Qarzdorlik: ${studentName(oquvchi_id)} — ${money(qolgan_qarz)}`, 'qarz');
+      closeModal();
+      renderPaymentsPage();
+      showAlert('To\'lov saqlandi!');
+    }
+
+    function deletePayment(paymentId) {
+      if (!confirm('To\'lovni o\'chirmoqchimisiz?')) return;
+      let payments = JSON.parse(localStorage.getItem('payments') || '[]');
+      payments = payments.filter(p => p.id !== paymentId);
+      localStorage.setItem('payments', JSON.stringify(payments));
+      renderPaymentsPage();
+      showAlert('To\'lov o\'chirildi!');
+    }
+
+    function exportPayments() {
+      const payments = JSON.parse(localStorage.getItem('payments') || '[]');
+      const rows = [["O'quvchi", 'Kurs narxi', "To'langan", 'Qarz', 'Sana', 'Turi', 'Holat']];
+      payments.forEach(p => rows.push([studentName(p.oquvchi_id), p.oylik_kurs_narxi, p.tolangan_summa, p.qolgan_qarz, p.tolov_sana, p.tolov_turi, p.tolov_holati]));
+      downloadCSV('tolovlar.csv', rows);
+    }
+
+    // ============================================
+    // MONTHLY REPORT
+    // ============================================
+    function renderMonthlyReportPage() {
+      const payments = JSON.parse(localStorage.getItem('payments') || '[]');
+      const students = JSON.parse(localStorage.getItem('students') || '[]');
+      const attendance = JSON.parse(localStorage.getItem('attendance') || '[]');
+
+      const byMonth = {};
+      payments.forEach(p => {
+        const month = (p.tolov_sana || '').slice(0, 7);
+        if (!month) return;
+        byMonth[month] = byMonth[month] || { income: 0, debt: 0 };
+        byMonth[month].income += Number(p.tolangan_summa || 0);
+        byMonth[month].debt += Number(p.qolgan_qarz || 0);
+      });
+      const months = Object.keys(byMonth).sort();
+      const totalIncome = payments.reduce((s, p) => s + Number(p.tolangan_summa || 0), 0);
+      const totalDebt = payments.reduce((s, p) => s + Number(p.qolgan_qarz || 0), 0);
+      const debtors = payments.filter(p => p.tolov_holati === 'qarzdor');
+      const present = attendance.filter(a => attStatus(a) === 'keldi').length;
+      const attendanceRate = attendance.length ? Math.round(present / attendance.length * 100) : 0;
+
+      document.getElementById('contentArea').innerHTML = `
+        ${pageHeader('Oylik hisobot')}
+        <div class="grid grid-cols-1 md:grid-cols-3 grid-cols-4" style="gap:16px">
+          ${statCard("Jami tushum", money(totalIncome), 'fa-money-bill-wave', 'bg-green-100 text-green-600')}
+          ${statCard('Jami qarz', money(totalDebt), 'fa-exclamation-circle', 'bg-red-100 text-red-600')}
+          ${statCard('Qarzdorlar', debtors.length + ' ta', 'fa-user-times', 'bg-yellow-100 text-yellow-600')}
+          ${statCard('Davomat foizi', attendanceRate + '%', 'fa-clipboard-check', 'bg-blue-100 text-blue-600')}
+        </div>
+        <div class="bg-base-100 rounded-xl p-4 shadow-sm" style="margin-top:16px">
+          <h3 class="font-bold mb-3">Oylar kesimida tushum</h3>
+          <div class="chart-container" style="height:260px"><canvas id="monthlyChart"></canvas></div>
+        </div>
+        <div class="bg-base-100 rounded-xl p-4 shadow-sm" style="margin-top:16px">
+          <div class="flex justify-between items-center mb-3"><h3 class="font-bold">Oylar bo'yicha jadval</h3><button onclick="exportMonthlyReport()" class="btn btn-sm btn-outline"><i class="fas fa-file-csv"></i> CSV</button></div>
+          <div class="overflow-x-auto"><table class="table w-full"><thead><tr><th class="text-left">Oy</th><th class="text-left">Tushum</th><th class="text-left">Qarz</th></tr></thead>
+            <tbody>${months.map(m => `<tr><td>${m}</td><td>${money(byMonth[m].income)}</td><td>${money(byMonth[m].debt)}</td></tr>`).join('') || '<tr><td colspan="3" class="text-gray-500">Ma\'lumot yo\'q</td></tr>'}</tbody>
+          </table></div>
+        </div>
+        <div class="bg-base-100 rounded-xl p-4 shadow-sm" style="margin-top:16px">
+          <h3 class="font-bold mb-3">Qarzdorlar ro'yxati</h3>
+          <div class="overflow-x-auto"><table class="table w-full"><thead><tr><th class="text-left">O'quvchi</th><th class="text-left">Guruh</th><th class="text-left">Qarz</th><th class="text-left">Telefon</th></tr></thead>
+            <tbody>${debtors.map(p => { const s = students.find(x => x.id === p.oquvchi_id); return `<tr><td>${s ? `${s.ism} ${s.familya}` : 'Noma\'lum'}</td><td>${s ? s.guruh : '-'}</td><td>${money(p.qolgan_qarz)}</td><td>${s ? s.telefon : '-'}</td></tr>`; }).join('') || '<tr><td colspan="4" class="text-gray-500">Qarzdorlar yo\'q</td></tr>'}</tbody>
+          </table></div>
+        </div>`;
+
+      makeChart('monthlyChart', {
+        type: 'bar',
+        data: {
+          labels: months,
+          datasets: [
+            { label: 'Tushum', data: months.map(m => byMonth[m].income), backgroundColor: '#16A34A' },
+            { label: 'Qarz', data: months.map(m => byMonth[m].debt), backgroundColor: '#EF4444' }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } } }
+      });
+    }
+
+    function exportMonthlyReport() {
+      const payments = JSON.parse(localStorage.getItem('payments') || '[]');
+      const rows = [['Oy', 'Tushum', 'Qarz']];
+      const byMonth = {};
+      payments.forEach(p => {
+        const month = (p.tolov_sana || '').slice(0, 7);
+        if (!month) return;
+        byMonth[month] = byMonth[month] || { income: 0, debt: 0 };
+        byMonth[month].income += Number(p.tolangan_summa || 0);
+        byMonth[month].debt += Number(p.qolgan_qarz || 0);
+      });
+      Object.keys(byMonth).sort().forEach(m => rows.push([m, byMonth[m].income, byMonth[m].debt]));
+      downloadCSV('oylik-hisobot.csv', rows);
+    }
+
+    // ============================================
+    // GROUP REPORT
+    // ============================================
+    let groupReportSelected = '';
+
+    function setGroupReport(value) { groupReportSelected = value; renderGroupReportPage(); }
+
+    function renderGroupReportPage() {
+      const groups = teacherGroups();
+      const students = JSON.parse(localStorage.getItem('students') || '[]');
+      const attendance = JSON.parse(localStorage.getItem('attendance') || '[]');
+      const payments = JSON.parse(localStorage.getItem('payments') || '[]');
+      if (!groupReportSelected && groups.length) groupReportSelected = groups[0].nomi;
+
+      const group = groups.find(g => g.nomi === groupReportSelected);
+      const groupStudents = students.filter(s => s.guruh === groupReportSelected);
+      const groupAttendance = attendance.filter(a => a.guruh === groupReportSelected);
+      const present = groupAttendance.filter(a => attStatus(a) === 'keldi').length;
+      const late = groupAttendance.filter(a => attStatus(a) === 'kechikdi').length;
+      const absent = groupAttendance.filter(a => attStatus(a) === 'kelmadi').length;
+      const rate = groupAttendance.length ? Math.round(present / groupAttendance.length * 100) : 0;
+      const groupPayments = payments.filter(p => groupStudents.some(s => s.id === p.oquvchi_id));
+      const income = groupPayments.reduce((sum, p) => sum + Number(p.tolangan_summa || 0), 0);
+      const debt = groupPayments.reduce((sum, p) => sum + Number(p.qolgan_qarz || 0), 0);
+
+      const perStudent = groupStudents.map(s => {
+        const sa = groupAttendance.filter(a => a.student_id === s.id || a.oquvchi_id === s.id);
+        const sp = sa.filter(a => attStatus(a) === 'keldi').length;
+        return { student: s, total: sa.length, present: sp, rate: sa.length ? Math.round(sp / sa.length * 100) : 0 };
+      });
+
+      document.getElementById('contentArea').innerHTML = `
+        ${pageHeader('Guruh hisoboti', "Guruh bo'yicha batafsil ma'lumot")}
+        <div class="bg-base-100 rounded-xl p-4 shadow-sm mb-4">
+          <div class="flex gap-2 items-center flex-wrap">
+            <select class="select select-bordered w-56" onchange="setGroupReport(this.value)">
+              ${groups.map(g => `<option value="${g.nomi}" ${groupReportSelected === g.nomi ? 'selected' : ''}>${g.nomi}</option>`).join('')}
+            </select>
+            <button onclick="exportGroupReport()" class="btn btn-outline btn-sm"><i class="fas fa-file-csv"></i> CSV</button>
+            <button onclick="window.print()" class="btn btn-outline btn-sm"><i class="fas fa-print"></i> Chop etish</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 grid-cols-4" style="gap:16px">
+          ${statCard("O'quvchilar", groupStudents.length + ' ta', 'fa-user-graduate', 'bg-green-100 text-green-600')}
+          ${statCard('Davomat foizi', rate + '%', 'fa-clipboard-check', 'bg-blue-100 text-blue-600')}
+          ${statCard('Tushum', money(income), 'fa-money-bill-wave', 'bg-yellow-100 text-yellow-600')}
+          ${statCard('Qarz', money(debt), 'fa-exclamation-circle', 'bg-red-100 text-red-600')}
+        </div>
+        ${group ? `<div class="bg-base-100 rounded-xl p-4 shadow-sm" style="margin-top:16px"><h3 class="font-bold mb-2">Guruh ma'lumotlari</h3><div class="text-sm text-gray-600 space-y-1"><p>O'qituvchi: ${group.oqituvchi}</p><p>Dars kunlari: ${group.dars_kunlari.join(', ')}</p><p>Vaqt: ${group.dars_boshlanish} - ${group.dars_tugash}</p><p>Xona: ${group.xona}</p></div></div>` : ''}
+        <div class="grid grid-cols-1 md:grid-cols-2" style="gap:16px;margin-top:16px">
+          <div class="bg-base-100 rounded-xl p-4 shadow-sm"><h3 class="font-bold mb-3">Davomat taqsimoti</h3><div class="chart-container"><canvas id="groupAttChart"></canvas></div></div>
+          <div class="bg-base-100 rounded-xl p-4 shadow-sm">
+            <h3 class="font-bold mb-3">O'quvchilar davomati</h3>
+            <div class="overflow-x-auto max-h-40" style="overflow-y:auto"><table class="table w-full"><thead><tr><th class="text-left">O'quvchi</th><th class="text-left">Keldi</th><th class="text-left">Jami</th><th class="text-left">%</th></tr></thead>
+              <tbody>${perStudent.map(r => `<tr><td>${r.student.ism} ${r.student.familya}</td><td>${r.present}</td><td>${r.total}</td><td>${r.rate}%</td></tr>`).join('') || '<tr><td colspan="4" class="text-gray-500">Ma\'lumot yo\'q</td></tr>'}</tbody>
+            </table></div>
+          </div>
+        </div>`;
+
+      makeChart('groupAttChart', {
+        type: 'pie',
+        data: {
+          labels: ['Keldi', 'Kechikdi', 'Kelmadi'],
+          datasets: [{ data: [present, late, absent], backgroundColor: ['#16A34A', '#F59E0B', '#EF4444'] }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
+
+    function exportGroupReport() {
+      const students = JSON.parse(localStorage.getItem('students') || '[]').filter(s => s.guruh === groupReportSelected);
+      const attendance = JSON.parse(localStorage.getItem('attendance') || '[]').filter(a => a.guruh === groupReportSelected);
+      const rows = [["O'quvchi", 'Keldi', 'Kechikdi', 'Kelmadi', 'Jami']];
+      students.forEach(s => {
+        const sa = attendance.filter(a => a.student_id === s.id || a.oquvchi_id === s.id);
+        rows.push([`${s.ism} ${s.familya}`, sa.filter(a => attStatus(a) === 'keldi').length, sa.filter(a => attStatus(a) === 'kechikdi').length, sa.filter(a => attStatus(a) === 'kelmadi').length, sa.length]);
+      });
+      downloadCSV(`guruh-${groupReportSelected}.csv`, rows);
+    }
+
+    // ============================================
+    // NOTIFICATIONS
+    // ============================================
+    function renderNotificationsPage() {
+      const notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+      document.getElementById('contentArea').innerHTML = `
+        ${pageHeader('Bildirishnomalar')}
+        <div class="bg-base-100 rounded-xl p-4 shadow-sm mb-4 flex gap-2 flex-wrap">
+          <button onclick="markAllNotificationsRead()" class="btn btn-sm btn-outline"><i class="fas fa-check-double"></i> Barchasini o'qilgan qilish</button>
+          <button onclick="clearNotifications()" class="btn btn-sm btn-danger"><i class="fas fa-trash"></i> Barchasini o'chirish</button>
+        </div>
+        <div class="space-y-2">
+          ${notifications.map(n => `<div class="bg-base-100 rounded-xl p-4 shadow-sm flex justify-between items-center gap-2 ${n.oqilgan ? 'opacity-60' : ''}"><div><div class="font-medium">${n.msg}</div><div class="text-xs text-gray-500 mt-1">${n.vaqti}</div></div><div class="flex gap-1">${!n.oqilgan ? `<button onclick="markNotificationRead(${n.id})" class="btn btn-xs btn-outline">O'qildi</button>` : ''}<button onclick="deleteNotification(${n.id})" class="btn btn-xs btn-danger">O'chirish</button></div></div>`).join('') || '<p class="text-gray-500">Bildirishnomalar yo\'q</p>'}
+        </div>`;
+    }
+
+    function markNotificationRead(id) {
+      let notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+      notifications = notifications.map(n => n.id === id ? { ...n, oqilgan: true } : n);
+      localStorage.setItem('notifications', JSON.stringify(notifications));
+      updateNotificationBadge();
+      renderNotificationsPage();
+    }
+
+    function markAllNotificationsRead() {
+      let notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+      notifications = notifications.map(n => ({ ...n, oqilgan: true }));
+      localStorage.setItem('notifications', JSON.stringify(notifications));
+      updateNotificationBadge();
+      renderNotificationsPage();
+      showAlert('Barchasi o\'qilgan deb belgilandi!');
+    }
+
+    function deleteNotification(id) {
+      let notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+      notifications = notifications.filter(n => n.id !== id);
+      localStorage.setItem('notifications', JSON.stringify(notifications));
+      updateNotificationBadge();
+      renderNotificationsPage();
+    }
+
+    function clearNotifications() {
+      if (!confirm('Barcha bildirishnomalarni o\'chirmoqchimisiz?')) return;
+      localStorage.setItem('notifications', '[]');
+      updateNotificationBadge();
+      renderNotificationsPage();
+      showAlert('Bildirishnomalar tozalandi!');
+    }
+
+    // ============================================
+    // SETTINGS
+    // ============================================
+    function renderSettingsPage() {
+      const settings = JSON.parse(localStorage.getItem('settings') || '{}');
+      const courses = JSON.parse(localStorage.getItem('courses') || '[]');
+      const rooms = JSON.parse(localStorage.getItem('rooms') || '[]');
+      const language = localStorage.getItem('language') || 'uz';
+
+      document.getElementById('contentArea').innerHTML = `
+        ${pageHeader('Sozlamalar')}
+        <div class="grid grid-cols-1 md:grid-cols-2" style="gap:16px">
+          <div class="bg-base-100 rounded-xl p-4 shadow-sm">
+            <h3 class="font-bold mb-3">Umumiy ma'lumotlar</h3>
+            <div class="form-control"><label class="label"><span class="label-text">Markaz nomi</span></label><input id="setName" class="input input-bordered" value="${settings.markaz_nomi || ''}"></div>
+            <div class="form-control"><label class="label"><span class="label-text">Telefon</span></label><input id="setPhone" class="input input-bordered" value="${settings.telefon || ''}"></div>
+            <div class="form-control"><label class="label"><span class="label-text">Manzil</span></label><input id="setAddress" class="input input-bordered" value="${settings.manzil || ''}"></div>
+            <div class="form-control"><label class="label"><span class="label-text">Ish vaqti</span></label><input id="setHours" class="input input-bordered" value="${settings.ish_vaqti || ''}"></div>
+            <button onclick="saveSettings()" class="btn btn-primary">Saqlash</button>
+          </div>
+          <div>
+            <div class="bg-base-100 rounded-xl p-4 shadow-sm">
+              <h3 class="font-bold mb-3">Ko'rinish</h3>
+              <div class="flex items-center justify-between mb-3"><span>Tungi rejim</span><label class="switch"><input type="checkbox" ${!lightMode ? 'checked' : ''} onchange="toggleDarkMode()"><span class="slider"></span></label></div>
+              <div class="form-control"><label class="label"><span class="label-text">Til</span></label><select class="select select-bordered w-full" onchange="saveLanguage(this.value)"><option value="uz" ${language === 'uz' ? 'selected' : ''}>O'zbek</option><option value="ru" ${language === 'ru' ? 'selected' : ''}>Русский</option><option value="en" ${language === 'en' ? 'selected' : ''}>English</option></select></div>
+            </div>
+            <div class="bg-base-100 rounded-xl p-4 shadow-sm" style="margin-top:16px">
+              <div class="flex justify-between items-center mb-3"><h3 class="font-bold">Xonalar</h3><button onclick="addRoom()" class="btn btn-xs btn-outline">Qo'shish</button></div>
+              <div class="flex flex-wrap gap-2">${rooms.map(r => `<span class="badge badge-success">${r} <button onclick="deleteRoom('${r}')" class="ml-1 text-xs">×</button></span>`).join('') || '<span class="text-gray-500 text-sm">Xonalar yo\'q</span>'}</div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-base-100 rounded-xl p-4 shadow-sm" style="margin-top:16px">
+          <div class="flex justify-between items-center mb-3"><h3 class="font-bold">Kurslar</h3><button onclick="openCourseModal()" class="btn btn-sm btn-primary">Kurs qo'shish</button></div>
+          <div class="overflow-x-auto"><table class="table w-full"><thead><tr><th class="text-left">Nomi</th><th class="text-left">Narxi</th><th class="text-left">Davomiyligi</th><th class="text-left">Amal</th></tr></thead>
+            <tbody>${courses.map(c => `<tr><td>${c.nomi}</td><td>${money(c.narx)}</td><td>${c.davomiyligi}</td><td><button onclick="deleteCourse(${c.id})" class="btn btn-xs btn-danger">O'chirish</button></td></tr>`).join('') || '<tr><td colspan="4" class="text-gray-500">Kurslar yo\'q</td></tr>'}</tbody>
+          </table></div>
+        </div>`;
+    }
+
+    function saveSettings() {
+      const settings = {
+        markaz_nomi: document.getElementById('setName').value.trim(),
+        telefon: document.getElementById('setPhone').value.trim(),
+        manzil: document.getElementById('setAddress').value.trim(),
+        ish_vaqti: document.getElementById('setHours').value.trim()
+      };
+      localStorage.setItem('settings', JSON.stringify(settings));
+      showAlert('Sozlamalar saqlandi!');
+    }
+
+    function saveLanguage(lang) {
+      localStorage.setItem('language', lang);
+      showAlert('Til saqlandi: ' + (lang === 'uz' ? "O'zbek" : lang === 'ru' ? 'Русский' : 'English'));
+    }
+
+    function addRoom() {
+      const room = prompt('Yangi xona nomi:');
+      if (!room || !room.trim()) return;
+      const rooms = JSON.parse(localStorage.getItem('rooms') || '[]');
+      if (rooms.includes(room.trim())) { showAlert('Bu xona allaqachon mavjud!', 'error'); return; }
+      rooms.push(room.trim());
+      localStorage.setItem('rooms', JSON.stringify(rooms));
+      renderSettingsPage();
+      showAlert('Xona qo\'shildi!');
+    }
+
+    function deleteRoom(room) {
+      let rooms = JSON.parse(localStorage.getItem('rooms') || '[]');
+      rooms = rooms.filter(r => r !== room);
+      localStorage.setItem('rooms', JSON.stringify(rooms));
+      renderSettingsPage();
+    }
+
+    // ============================================
+    // PROFILE
+    // ============================================
+    function renderProfilePage() {
+      const teachers = JSON.parse(localStorage.getItem('teachers') || '[]');
+      const teacher = currentRole === 'teacher' ? teachers.find(t => t.login === currentUser.username || t.id === currentUser.teacherId) : null;
+      const students = JSON.parse(localStorage.getItem('students') || '[]');
+      const groups = teacher ? teacherGroups() : [];
+      const myStudents = teacher ? students.filter(s => groups.some(g => g.nomi === s.guruh)) : students;
+
+      document.getElementById('contentArea').innerHTML = `
+        ${pageHeader('Profil')}
+        <div class="grid grid-cols-1 md:grid-cols-2" style="gap:16px">
+          <div class="bg-base-100 rounded-xl p-4 shadow-sm text-center">
+            <div class="w-20 h-20 rounded-full bg-green-600 flex items-center justify-center mx-auto mb-3"><i class="fas fa-user text-white text-3xl"></i></div>
+            <h2 class="text-xl font-bold">${currentUser.ism} ${currentUser.familya || ''}</h2>
+            <p class="text-sm text-gray-500">${currentRole === 'admin' ? 'Administrator' : "O'qituvchi"}</p>
+            <div class="mt-3 text-sm text-left space-y-1">
+              <p><span class="text-gray-500">Login:</span> ${currentUser.username}</p>
+              ${teacher ? `<p><span class="text-gray-500">Telefon:</span> ${teacher.telefon}</p><p><span class="text-gray-500">Mutaxassisligi:</span> ${teacher.mutaxassisligi}</p><p><span class="text-gray-500">Guruhlar:</span> ${teacher.guruhlar.join(', ') || 'Yo\'q'}</p><p><span class="text-gray-500">O'quvchilar:</span> ${myStudents.length} ta</p>` : `<p><span class="text-gray-500">O'quvchilar:</span> ${myStudents.length} ta</p>`}
+            </div>
+          </div>
+          <div class="bg-base-100 rounded-xl p-4 shadow-sm">
+            <h3 class="font-bold mb-3">Parolni o'zgartirish</h3>
+            <div class="form-control"><label class="label"><span class="label-text">Joriy parol</span></label><input id="profOldPassword" type="password" class="input input-bordered"></div>
+            <div class="form-control"><label class="label"><span class="label-text">Yangi parol</span></label><input id="profNewPassword" type="password" class="input input-bordered"></div>
+            <div class="form-control"><label class="label"><span class="label-text">Yangi parolni tasdiqlang</span></label><input id="profNewPassword2" type="password" class="input input-bordered"></div>
+            <button onclick="changePassword()" class="btn btn-primary">Saqlash</button>
+            <div class="border-t pt-3 mt-4"><button onclick="resetAllData()" class="btn btn-danger btn-sm">Demo ma'lumotlarni qayta yuklash</button></div>
+          </div>
+        </div>`;
+    }
+
+    function changePassword() {
+      const oldPass = document.getElementById('profOldPassword').value;
+      const newPass = document.getElementById('profNewPassword').value;
+      const newPass2 = document.getElementById('profNewPassword2').value;
+      if (!oldPass || !newPass) { showAlert('Barcha maydonlarni to\'ldiring!', 'error'); return; }
+      if (newPass !== newPass2) { showAlert('Yangi parollar mos kelmadi!', 'error'); return; }
+      if (newPass.length < 6) { showAlert('Parol kamida 6 belgidan iborat bo\'lishi kerak!', 'error'); return; }
+
+      if (currentRole === 'admin') {
+        if (oldPass !== 'admin123') { showAlert('Joriy parol noto\'g\'ri!', 'error'); return; }
+        showAlert('Admin paroli demo rejimida o\'zgarmaydi (admin / admin123).', 'error');
+        return;
+      }
+
+      let teachers = JSON.parse(localStorage.getItem('teachers') || '[]');
+      const index = teachers.findIndex(t => t.login === currentUser.username);
+      if (index === -1) { showAlert('O\'qituvchi topilmadi!', 'error'); return; }
+      if (teachers[index].parol !== oldPass) { showAlert('Joriy parol noto\'g\'ri!', 'error'); return; }
+      teachers[index].parol = newPass;
+      localStorage.setItem('teachers', JSON.stringify(teachers));
+      showAlert('Parol muvaffaqiyatli o\'zgartirildi!');
+      renderProfilePage();
+    }
+
+    function resetAllData() {
+      if (!currentUser) { showAlert('Avval tizimga kiring!', 'error'); return; }
+      if (!confirm('Barcha ma\'lumotlar o\'chib, demo ma\'lumotlar qayta yuklanadi. Davom etasizmi?')) return;
+      ['students', 'teachers', 'groups', 'attendance', 'homework', 'payments', 'notifications', 'schedule', 'courses', 'rooms', 'checkin', 'settings'].forEach(k => localStorage.removeItem(k));
+      seedData();
+      updateSidebar();
+      updateNotificationBadge();
+      showAlert('Demo ma\'lumotlar qayta yuklandi!');
+      showPage('dashboard');
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+<script>window.addEventListener("load",()=>setTimeout(()=>{const lp=document.getElementById("loginPage"),ap=document.getElementById("appPage");const g=e=>{const s=getComputedStyle(e);return [s.display,s.visibility,s.opacity,s.position,s.zIndex].join("|")};document.title=JSON.stringify({w:innerWidth,h:innerHeight,lp:g(lp),ap:g(ap),lpClass:lp.className,hit1:(document.elementFromPoint(200,120)||{}).tagName,hit2:(document.elementFromPoint(200,400)||{}).className});},500));</script></body>
+</html>
